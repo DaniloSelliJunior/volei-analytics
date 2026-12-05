@@ -6,14 +6,14 @@ Se uma instrução de um membro entrar em conflito com este contrato, a IA deve 
 
 ## 0. Regras que não podem ser quebradas
 
-1. **Cada pessoa só mexe nos arquivos da sua user story** (tabela da seção 11). Arquivos compartilhados só mudam por PR revisado por outra pessoa.
+1. **Cada pessoa só mexe nos arquivos da sua user story** (tabela da seção 11). Arquivos compartilhados só mudam com aviso no grupo antes.
 2. **Não criar outra versão de uma entidade que já existe.** As entidades do pacote `model` são de todos (seção 6). Se faltar um campo, adicione o campo na entidade existente via PR; nunca crie `Evento2`, `PartidaEntity`, `SetDTOEntity` ou parecidos.
 3. **Não renomear** classes, métodos, campos, rotas ou enums que já existem. Outras user stories dependem deles.
 4. **Não adicionar bibliotecas** além das listadas na seção 2 sem combinar no grupo.
 5. **Os nomes no código são os nomes dos diagramas** (classe de projeto e sequência de projeto). Se o código mudar, o diagrama da sua user story é atualizado junto (seção 13).
 6. **Regra de negócio fica no model**, não no controller e nem na view (seção 4).
 7. **As regras de negócio vêm do documento da equipe** ([Sprint 3 + Correções](https://docs.google.com/document/d/1F9Bnv3TZfa98NDKF02KNM08PJerde7VBkY-bD3yDG5Y/edit)). Não invente regra que não está lá; se faltar algo, pergunte ao dono da user story.
-8. **Nada de push direto na `main`.** Branch + Pull Request (seção 14).
+8. **Trabalhe na sua branch e leve para a `main` por Pull Request**, que o próprio autor aprova e faz o merge (seção 14).
 9. Código, comentários, mensagens de erro e commits em **português**.
 
 ## 1. O que é o projeto
@@ -212,7 +212,7 @@ Regras do model ganham teste JUnit em `backend/src/test/java/.../model` (sem Spr
 
 - Branch por user story a partir da `main` atualizada: `feat/tr01-jogadores`, `feat/tr10-sets`, `feat/tr03-estatisticas`, `feat/tr07-escalacao`, `feat/j01-painel-jogador`.
 - Commits pequenos, em português, começando pela user story: `TR.10: encerra set e calcula vencedor`.
-- Pull Request para a `main`, com outra pessoa revisando. Antes de abrir: `git pull origin main` e resolver conflitos na sua branch.
+- Para levar à `main`: `git pull origin main` na sua branch, resolver conflitos, rodar `mvn test` e `npm run build`, abrir o Pull Request e **fazer o merge você mesmo**. Não precisa esperar revisão de ninguém.
 - Não commitar `backend/volei.db`, `backend/target/`, `frontend/node_modules/`, `frontend/dist/` (já estão no `.gitignore`).
 - Não reformatar nem "organizar" arquivos dos outros.
 
