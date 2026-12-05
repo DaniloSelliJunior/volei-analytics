@@ -1,0 +1,67 @@
+package br.ufscar.voleianalytics.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+/**
+ * Contador de um fundamento/classificação de um jogador em um evento (TR.03).
+ * Entidade compartilhada: a TR.03 escreve, a J.01 e os gráficos leem.
+ * A lógica de incrementar/decrementar e as validações ficam com a TR.03 (Hugo).
+ */
+@Entity
+public class Estatistica {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(optional = false)
+    private Jogador jogador;
+
+    @ManyToOne(optional = false)
+    private EventoEsportivo evento;
+
+    /** Set em andamento no momento do registro (TR.10 RN-2). Nulo em Treinos. */
+    @ManyToOne
+    private SetPartida set;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Fundamento fundamento;
+
+    /** Uma das classificações de Fundamento.getClassificacoes(). */
+    @Column(nullable = false)
+    private String classificacao;
+
+    @Column(nullable = false)
+    private int quantidade;
+
+    protected Estatistica() {
+    }
+
+    public Estatistica(Jogador jogador, EventoEsportivo evento, SetPartida set,
+                       Fundamento fundamento, String classificacao, int quantidade) {
+        this.jogador = jogador;
+        this.evento = evento;
+        this.set = set;
+        this.fundamento = fundamento;
+        this.classificacao = classificacao;
+        this.quantidade = quantidade;
+    }
+
+    public Long getId() { return id; }
+    public Jogador getJogador() { return jogador; }
+    public EventoEsportivo getEvento() { return evento; }
+    public SetPartida getSet() { return set; }
+    public Fundamento getFundamento() { return fundamento; }
+    public String getClassificacao() { return classificacao; }
+    public int getQuantidade() { return quantidade; }
+
+    protected void setQuantidade(int quantidade) { this.quantidade = quantidade; }
+}

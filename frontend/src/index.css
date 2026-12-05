@@ -1,0 +1,47 @@
+:root {
+  --texto: #1d2433;
+  --texto-suave: #5b6476;
+  --borda: #d8dce5;
+  --fundo: #f7f8fa;
+  --destaque: #0b57d0;
+  --destaque-fundo: #eaf1fd;
+  --erro: #b3261e;
+  --erro-fundo: #fdecea;
+  --sucesso: #1e7b34;
+  --sucesso-fundo: #e7f5ea;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 26px; margin: 8px 0 4px; }
+a { color: var(--destaque); }
+
+.topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--borda); }
+.marca { font-weight: 700; font-size: 18px; color: var(--texto); text-decoration: none; }
+.seletor-usuario { font-size: 14px; color: var(--texto-suave); }
+.conteudo { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--destaque); color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 6px; background: #fff; }
+
+.mensagem { padding: 10px 14px; border-radius: 8px; max-width: 520px; }
+.mensagem-erro { color: var(--erro); background: var(--erro-fundo); }
+.mensagem-sucesso { color: var(--sucesso); background: var(--sucesso-fundo); }
+
+.tabela { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--borda); border-radius: 8px; overflow: hidden; }
+.tabela th, .tabela td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); font-size: 14px; }
+.tabela th { background: var(--fundo); font-weight: 600; }
+
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.etiqueta-aberto { background: var(--sucesso-fundo); color: var(--sucesso); }
+.etiqueta-encerrado { background: #eceff3; color: var(--texto-suave); }
+.etiqueta-cancelado { background: var(--erro-fundo); color: var(--erro); }
+
+@media (max-width: 640px) {
+  .conteudo { padding: 16px; }
+  .tabela th:nth-child(4), .tabela td:nth-child(4) { display: none; }
+}

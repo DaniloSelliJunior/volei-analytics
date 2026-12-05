@@ -1,0 +1,6 @@
+target/
+volei.db
+*.db-journal
+*.iml
+.idea/
+.vscode/
