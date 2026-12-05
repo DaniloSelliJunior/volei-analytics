@@ -1,6 +1,7 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import SeletorUsuario from './components/SeletorUsuario'
 import InicioView from './views/InicioView'
+import PartidaView from './views/tr10/PartidaView'
 
 // Rotas do sistema. Cada user story adiciona a sua rota aqui (uma linha) e a pasta em src/views/<us>/.
 export default function App() {
@@ -13,7 +14,9 @@ export default function App() {
       <main className="conteudo">
         <Routes>
           <Route path="/" element={<InicioView />} />
-          {/* Cada user story adiciona sua rota abaixo: TR.10 - Danilo | TR.03 - Hugo | TR.07 - André | J.01 - Felipe | TR.01 - Enzo */}
+          {/* TR.10 - Danilo */}
+          <Route path="/partidas/:idEvento/sets" element={<PartidaView />} />
+          {/* TR.03 - Hugo | TR.07 - André | J.01 - Felipe | TR.01 - Enzo: adicionar abaixo */}
         </Routes>
       </main>
     </>
