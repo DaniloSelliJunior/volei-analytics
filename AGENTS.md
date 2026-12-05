@@ -35,7 +35,9 @@ Na Sprint 4 cada membro implementa **uma** user story como protótipo funcional.
 | Frontend | React 19 + Vite, `react-router-dom`, **JavaScript** (sem TypeScript) |
 | Node | 20.19 ou superior |
 
-**Não usar:** Lombok, Spring Security, MapStruct, camada `service`, TypeScript, axios, Redux/Zustand, Tailwind/MUI/Bootstrap ou outra biblioteca de UI, bibliotecas de gráfico diferentes da que for combinada no grupo.
+**Gráficos:** `recharts` (é a biblioteca combinada do grupo; quem fizer o primeiro gráfico adiciona ao `package.json`).
+
+**Não usar:** Lombok, Spring Security, MapStruct, camada `service`, TypeScript, axios, Redux/Zustand, Tailwind/MUI/Bootstrap ou outra biblioteca de UI, outra biblioteca de gráficos além do `recharts`.
 
 ## 3. Como rodar
 
@@ -109,10 +111,13 @@ Estas classes já existem e são de todos. **Pode adicionar** campo ou método n
 | `EventoEsportivo` | tipo (`TipoEvento`), dataHora, local, adversario, status (`StatusEvento`), formato (`FormatoDisputa`), instituicao, criadoPor, sets | `estaAberto()`, `ehPartida()`, `obterSetEmAndamento()`, `contarSetsVencidos(lado)`, `formatoConcluido()`, `criarProximoSet()`, `encerrar()`, `cancelar()` |
 | `SetPartida` | numero, status (`StatusSet`), pontosEquipe, pontosAdversario, evento | `encerrar(pe, pa)`, `getVencedor()` |
 | `Estatistica` | jogador, evento, set, fundamento (`Fundamento`), classificacao, quantidade | (lógica é da TR.03) |
+| `LogSistema` | tipo (`TipoLog`: SISTEMA, SEGURANCA), usuario, acao, descricao, dataHora | gravar só com `LogSistemaDAO.registrar(tipo, usuario, acao, descricao)` |
 
 Enums: `Perfil` (ADMINISTRADOR, TREINADOR, JOGADOR, AUXILIAR_TECNICO) · `TipoEvento` (TREINO, PARTIDA) · `StatusEvento` (ABERTO, ENCERRADO, CANCELADO) · `FormatoDisputa` (SET_UNICO, MELHOR_DE_3, MELHOR_DE_5, com `getSetsParaVencer()`) · `StatusSet` (EM_ANDAMENTO, ENCERRADO) · `LadoVencedor` (EQUIPE, ADVERSARIO) · `Posicao` (LEVANTADOR, OPOSTO, PONTEIRO, CENTRAL, LIBERO, com `fundamentosPermitidos()`) · `Fundamento` (DEFESA, PASSE, SAQUE, ATAQUE, BLOQUEIO, LEVANTAMENTO, com `getClassificacoes()` e `aceita(classificacao)`).
 
 `Posicao.fundamentosPermitidos()` e `Fundamento.getClassificacoes()` já implementam a RN-1 e a RN-2 globais (fundamentos por posição). Use-os; não repita essas listas em outro lugar.
+
+Log: o log do sistema (ex.: TR.03 RN-4) e o log de segurança (ex.: J.01 RN-3) são a mesma tabela `LogSistema`, separados pelo `TipoLog`. Não criar outra entidade de log.
 
 Exceções de domínio (em `model`): `RegraNegocioException` → HTTP 422, `RecursoNaoEncontradoException` → HTTP 404, `PermissaoNegadaException` → HTTP 403.
 
