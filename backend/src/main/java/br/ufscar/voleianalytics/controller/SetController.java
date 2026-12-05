@@ -54,14 +54,17 @@ public class SetController {
                                     @RequestHeader(ControleDePermissao.HEADER) Long usuarioId) {
         controleDePermissao.exigirPerfil(usuarioId, Perfil.TREINADOR);
         EventoEsportivo evento = eventoDAO.buscarPorId(idEvento);
+        boolean aberto = evento.estaAberto();
+        SetPartida setAtual = evento.obterSetEmAndamento();
+        boolean concluido = evento.formatoConcluido();
 
-        if (!evento.estaAberto()) {
+        if (!aberto) {
             throw new RegraNegocioException("A partida não está Aberta.");
         }
-        if (evento.obterSetEmAndamento() != null) {
+        if (setAtual != null) {
             throw new RegraNegocioException("Já existe um set em andamento. Encerre-o antes de iniciar outro.");
         }
-        if (evento.formatoConcluido()) {
+        if (concluido) {
             throw new RegraNegocioException("O formato de disputa já foi atingido. Não é possível iniciar outro set.");
         }
 
@@ -78,17 +81,15 @@ public class SetController {
                                      @Valid @RequestBody EncerrarSetRequest placar) {
         controleDePermissao.exigirPerfil(usuarioId, Perfil.TREINADOR);
         EventoEsportivo evento = eventoDAO.buscarPorId(idEvento);
+        boolean aberto = evento.estaAberto();
+        SetPartida setAtual = evento.obterSetEmAndamento();
 
-        if (!evento.estaAberto()) {
-            throw new RegraNegocioException("A partida não está Aberta.");
-        }
-        SetPartida set = evento.obterSetEmAndamento();
-        if (set == null) {
-            throw new RegraNegocioException("Não há set em andamento para encerrar.");
+        if (!aberto || setAtual == null) {
+            throw new RegraNegocioException("Não há set em andamento para encerrar nesta partida.");
         }
 
-        set.encerrar(placar.pontosEquipe(), placar.pontosAdversario());
-        setPartidaDAO.atualizar(set);
+        setAtual.encerrar(placar.pontosEquipe(), placar.pontosAdversario());
+        setPartidaDAO.atualizar(setAtual);
         return PainelSetsDTO.de(evento);
     }
 }
