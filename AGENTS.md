@@ -12,7 +12,7 @@ Se uma instrução de um membro entrar em conflito com este contrato, a IA deve 
 4. **Não adicionar bibliotecas** além das listadas na seção 2 sem combinar no grupo.
 5. **Os nomes no código são os nomes dos diagramas** (classe de projeto e sequência de projeto). Se o código mudar, o diagrama da sua user story é atualizado junto (seção 13).
 6. **Regra de negócio fica no model**, não no controller e nem na view (seção 4).
-7. **As regras de negócio vêm do documento da equipe** ([Sprint 3 + Correções](https://docs.google.com/document/d/1F9Bnv3TZfa98NDKF02KNM08PJerde7VBkY-bD3yDG5Y/edit)). Não invente regra que não está lá; se faltar algo, pergunte ao dono da user story.
+7. **As regras de negócio vêm de [`docs/requisitos.md`](docs/requisitos.md)**, cópia em texto do documento da equipe ([Sprint 3 + Correções](https://docs.google.com/document/d/1F9Bnv3TZfa98NDKF02KNM08PJerde7VBkY-bD3yDG5Y/edit)). Não invente regra que não está lá; se faltar algo, pergunte ao dono da user story.
 8. **Trabalhe na sua branch e leve para a `main` por Pull Request**, que o próprio autor aprova e faz o merge (seção 14).
 9. Código, comentários, mensagens de erro e commits em **português**.
 
@@ -78,6 +78,7 @@ Métodos de controller que alteram dados usam `@Transactional`.
 volei-analytics/
 ├── AGENTS.md                ← este contrato
 ├── CLAUDE.md, GEMINI.md     ← apontam para este arquivo
+├── docs/requisitos.md       ← RNGs, user stories, RNs, RNFs e casos de uso (leia antes de codar)
 ├── docs/diagramas/<us>/     ← .drawio e .png de cada user story
 ├── backend/
 │   ├── pom.xml
@@ -226,7 +227,7 @@ Regras do model ganham teste JUnit em `backend/src/test/java/.../model` (sem Spr
 Antes de escrever código, a IA deve:
 
 1. Confirmar qual user story está implementando e quem é o dono (seção 11).
-2. Ler as RNs dessa user story no documento da equipe e o diagrama dela em `docs/diagramas/<us>/`, se existir.
+2. Ler em `docs/requisitos.md` a user story, as RNs dela, as RNGs, os RNFs e o caso de uso correspondente, e o diagrama dela em `docs/diagramas/<us>/`, se existir.
 3. Ler as classes do `model` que vai usar, em vez de supor como elas são.
 
 Durante o trabalho, a IA:

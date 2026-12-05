@@ -24,6 +24,7 @@ O banco é um SQLite em arquivo (`backend/volei.db`), criado e populado com dado
 ## Trabalhando no projeto (pessoas e IAs)
 
 Leia o **[AGENTS.md](AGENTS.md)** antes de começar: ele define a stack, a estrutura MVC, as entidades compartilhadas, o padrão da API, quem é dono de cada arquivo e o fluxo de Git.
+Os requisitos (regras globais, user stories, RNs, RNFs e casos de uso) estão em **[docs/requisitos.md](docs/requisitos.md)**.
 
 - **Claude Code** lê o `CLAUDE.md`, que importa o `AGENTS.md`.
 - **Gemini CLI** lê o `GEMINI.md`, que importa o `AGENTS.md`.
