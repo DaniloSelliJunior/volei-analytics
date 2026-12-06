@@ -1,0 +1,30 @@
+.dashboard-info { color: var(--texto-suave); margin-top: -8px; }
+
+.dashboard-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px; margin: 16px 0; background: #fff; border: 1px solid var(--borda); border-radius: 8px; }
+.dashboard-filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--texto-suave); }
+.dashboard-filtros input[type="text"] { width: 180px; }
+.dashboard-botoes { display: flex; gap: 8px; margin-left: auto; }
+.botao-secundario { background: #fff; color: var(--destaque); border: 1px solid var(--destaque); }
+
+.dashboard-eventos { margin: 16px 0; font-size: 14px; }
+.dashboard-eventos ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 0; }
+.dashboard-eventos li { padding: 4px 10px; border-radius: 999px; background: var(--destaque-fundo); color: var(--destaque); }
+
+.dashboard-sem-dados { margin: 16px 0; padding: 12px 16px; border: 1px dashed var(--borda); border-radius: 8px; background: #fff; font-weight: 600; color: var(--texto-suave); }
+
+.dashboard-graficos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.grafico { padding: 16px; background: #fff; border: 1px solid var(--borda); border-radius: 8px; }
+.grafico h2 { margin: 0; font-size: 17px; }
+.grafico-total { margin: 2px 0 0; font-size: 13px; color: var(--texto-suave); }
+.grafico-pizza { height: 200px; }
+.grafico-vazio { display: flex; align-items: center; justify-content: center; width: 170px; height: 170px; margin: 15px auto; border: 12px solid var(--fundo); border-radius: 50%; color: var(--texto-suave); font-size: 13px; box-sizing: border-box; }
+.grafico-legenda { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.grafico-legenda li { display: flex; align-items: center; gap: 8px; }
+.legenda-cor { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.legenda-nome { flex: 1; }
+.legenda-valor { color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .dashboard-botoes { margin-left: 0; width: 100%; }
+  .dashboard-filtros label, .dashboard-filtros input[type="text"] { width: 100%; }
+}
