@@ -18,6 +18,7 @@ export default function InicioView() {
   return (
     <section>
       <h1>Eventos esportivos</h1>
+      <p><Link to="/dashboard">Desempenho da equipe (TR.09)</Link></p>
       <Mensagem mensagem={mensagem} />
       <table className="tabela">
         <thead>
