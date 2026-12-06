@@ -39,4 +39,4 @@ Os requisitos (regras globais, user stories, RNs, RNFs e casos de uso) estão em
 | TR.07 Escalação titular e líbero | André | `/partidas/:id/escalacao` |
 | J.01 Painel de estatísticas do jogador | Felipe | a definir |
 | TR.01 Cadastro de jogadores | Enzo | a definir |
-| a definir | Eduardo | — |
+| TR.09 Filtros no dashboard de desempenho | Eduardo | `/dashboard` |

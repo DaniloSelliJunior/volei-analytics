@@ -164,6 +164,7 @@ Rotas que já existem:
 | POST | /api/eventos/{idEvento}/estatisticas/acoes | TR.03 | incrementa/decrementa contador de estatística (Treinador/Auxiliar) |
 | GET | `/api/eventos/{idEvento}/escalacao` | TR.07 | elenco ativo e escalação da partida (Treinador) |
 | PUT | `/api/eventos/{idEvento}/escalacao` | TR.07 | define/atualiza a escalação titular e o líbero (Treinador) |
+| GET | `/api/dashboard?dataInicio=&dataFim=&nomeAdversario=&tipoEvento=` | TR.09 | dashboard da equipe com filtros opcionais: totais por fundamento/classificação dos eventos encerrados (Treinador) |
 
 Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 
