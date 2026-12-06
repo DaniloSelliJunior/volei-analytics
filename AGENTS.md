@@ -98,7 +98,7 @@ volei-analytics/
             └── <us>/        ← ex.: tr10/PartidaView.jsx + PartidaView.css
 ```
 
-Pastas de view por user story em minúsculas e sem ponto: `tr01`, `tr03`, `tr07`, `tr10`, `j01`.
+Pastas de view por user story em minúsculas e sem ponto: `tr01`, `tr03`, `tr07`, `tr09`, `tr10`, `j01`.
 
 ## 6. Modelo compartilhado
 
@@ -196,7 +196,7 @@ Cada user story que precisar de mais dados acrescenta um bloco comentado (`// --
 | **TR.07** Escalação titular e líbero | André | `Escalacao` (+ o que o diagrama dele tiver), `EscalacaoDAO`, `EscalacaoController` | `views/tr07/` | — |
 | **J.01** Painel de estatísticas do jogador | Felipe | `PainelJogadorController` e DTOs da J.01 (somente leitura) | `views/j01/` | `Estatistica` |
 | **TR.01** Cadastro de jogadores | Enzo | `JogadorController` e DTOs da TR.01; campos/métodos novos em `Jogador` via PR | `views/tr01/` | — |
-| A definir | Eduardo | — | — | — |
+| **TR.09** Filtros no dashboard de desempenho | Eduardo | controller, DTOs e classe de filtro da TR.09, com os nomes do diagrama dele; métodos de consulta novos em `EstatisticaDAO`/`EventoDAO` (só acrescentar) | `views/tr09/` | `Estatistica`, `EventoEsportivo` |
 
 Notas de integração:
 
@@ -204,6 +204,7 @@ Notas de integração:
 - **J.01:** considerar só eventos com status `ENCERRADO`; somente leitura; jogador só vê o próprio painel (o jogador logado é `jogador.getUsuario()`).
 - **TR.01:** cadastrar um jogador cria também o `Usuario` dele (perfil `JOGADOR`, mesmo e-mail e senha) e liga os dois em `Jogador.usuario`; o e-mail já é único em `Usuario` (TR.01 RN-2). Número da camisa único entre os jogadores **ativos** da mesma Instituição (RN-2). Jogador com `Estatistica` não é excluído, só desativado com `setAtivo(false)` (RN-3); para checar, acrescente `existsByJogadorId` no `EstatisticaDAO`. Os outros donos dependem dos campos atuais de `Jogador`: só acrescente, não renomeie.
 - **TR.07:** usa `JogadorDAO.findByInstituicaoIdAndAtivoTrueOrderByNumeroCamisa` para listar o elenco ativo; a escalação é vinculada ao `EventoEsportivo` (TR.07 RN-3).
+- **TR.09:** estende o dashboard da TR.05 (UC-10), que ninguém implementa nesta sprint; o Eduardo faz um dashboard simples da equipe (gráficos de pizza por fundamento com `recharts`) só com eventos `ENCERRADO` da instituição do treinador (TR.05 RN-2, RNG-4), e aplica os filtros por período (`dataHora`), adversário (campo `adversario`) e tipo (`TipoEvento`). Validar Data Fim < Data Início e a combinação dos filtros numa classe do `model`, não no controller. Sem resultado: devolver vazio e a tela mostra "Não há dados para os filtros selecionados" (RN-3). Somente leitura. Se precisar de um treino encerrado com estatísticas para a demo, acrescentar um bloco `// ---------- TR.09: ... ----------` no `DadosIniciais`.
 
 ## 12. Testes
 
@@ -218,7 +219,7 @@ Regras do model ganham teste JUnit em `backend/src/test/java/.../model` (sem Spr
 
 ## 14. Git
 
-- Branch por user story a partir da `main` atualizada: `feat/tr01-jogadores`, `feat/tr10-sets`, `feat/tr03-estatisticas`, `feat/tr07-escalacao`, `feat/j01-painel-jogador`.
+- Branch por user story a partir da `main` atualizada: `feat/tr01-jogadores`, `feat/tr10-sets`, `feat/tr03-estatisticas`, `feat/tr07-escalacao`, `feat/j01-painel-jogador`, `feat/tr09-filtros`.
 - Commits pequenos, em português, começando pela user story: `TR.10: encerra set e calcula vencedor`.
 - Para levar à `main`: `git pull origin main` na sua branch, resolver conflitos, rodar `mvn test` e `npm run build`, abrir o Pull Request e **fazer o merge você mesmo**. Não precisa esperar revisão de ninguém.
 - Não commitar `backend/volei.db`, `backend/target/`, `frontend/node_modules/`, `frontend/dist/` (já estão no `.gitignore`).
