@@ -4,22 +4,88 @@ Sistema de análise de desempenho para equipes de vôlei: cadastro de jogadores,
 
 ## Como rodar
 
-Pré-requisitos: Java 17+, Maven 3.9+ (ou uma IDE como IntelliJ), Node 20.19+.
+### 1. Pré-requisitos
+
+| Ferramenta | Versão | Para quê |
+| --- | --- | --- |
+| Git | qualquer | clonar e versionar |
+| Java (JDK) | 17 ou maior (testado com 17 e 25) | backend |
+| Maven | 3.9 ou maior | baixar dependências e rodar o backend |
+| Node.js | 20.19 ou maior | frontend |
+
+Não é preciso instalar banco: o SQLite vem como dependência do backend. As bibliotecas do projeto já estão no `backend/pom.xml` e no `frontend/package.json`, e o Maven e o `npm install` baixam tudo sozinhos.
+
+Instalação:
 
 ```bash
-# Backend (http://localhost:8080)
+# Fedora
+sudo dnf install git java-latest-openjdk-devel maven nodejs22   # se algum nome não existir: dnf search openjdk / dnf search nodejs
+
+# Ubuntu / Debian
+sudo apt install git openjdk-21-jdk maven
+# Node 20.19+: o do apt costuma ser antigo; use https://nodejs.org ou o nvm
+
+# Windows (PowerShell)
+winget install Git.Git Microsoft.OpenJDK.21 OpenJS.NodeJS.LTS
+# Maven: baixe o zip em https://maven.apache.org/download.cgi e coloque a pasta bin no PATH
+# (ou rode o backend pela IDE: IntelliJ e VS Code com o Extension Pack for Java já trazem Maven)
+
+# macOS
+brew install git openjdk@21 maven node
+```
+
+Confira as versões:
+
+```bash
+java -version
+mvn -v      # a linha "Java version" tem que ser 17 ou maior
+node -v
+```
+
+### 2. Clonar
+
+```bash
+git clone https://github.com/DaniloSelliJunior/volei-analytics.git
+cd volei-analytics
+```
+
+Antes do primeiro commit, configure o Git com o e-mail da sua conta do GitHub, senão os commits não aparecem no seu nome:
+
+```bash
+git config --global user.name "Seu Nome"
+git config --global user.email "email-da-sua-conta@github.com"
+```
+
+### 3. Rodar (dois terminais)
+
+```bash
+# Terminal 1 – backend (http://localhost:8080)
 cd backend
 mvn spring-boot:run
+# pronto quando aparecer "Started VoleiAnalyticsApplication"; o terminal fica parado, é normal
 
-# Frontend (http://localhost:5173), em outro terminal
+# Terminal 2 – frontend (http://localhost:5173)
 cd frontend
-npm install
+npm install     # só na primeira vez ou quando o package.json mudar
 npm run dev
 ```
 
-No topo da página, escolha o usuário em **"Entrar como"** (o protótipo não tem login). Para as telas do Treinador, use *Treinador Carlos*.
+Abra http://localhost:5173 e escolha o usuário em **"Entrar como"** no topo (o protótipo não tem login). Para as telas do Treinador, use *Treinador Carlos*. Para parar, `Ctrl+C` nos dois terminais.
 
 O banco é um SQLite em arquivo (`backend/volei.db`), criado e populado com dados de exemplo na primeira execução. Para recomeçar do zero, pare o backend e apague esse arquivo.
+
+Testes: `cd backend && mvn test` e `cd frontend && npm run build`.
+
+### Problemas comuns
+
+| Sintoma | Causa e solução |
+| --- | --- |
+| `BindException: Endereço já em uso` / `Port 8080 was already in use` | Outro programa (muitas vezes um container Docker) está na porta 8080. Veja quem é com `sudo ss -ltnp \| grep :8080` (Linux) ou `netstat -ano \| findstr :8080` (Windows) e pare o programa. |
+| `mvn: comando não encontrado` | Falta instalar o Maven (passo 1). |
+| Avisos `GenerationTarget encountered exception ... alter table` | Normal com SQLite; as tabelas são criadas mesmo assim. |
+| Avisos `sun.misc.Unsafe` ou `restricted method` no início | Normais em Java 24 ou maior; não atrapalham. |
+| A página abre, mas dá erro de conexão | O backend não está rodando no terminal 1. |
+| `git push` pede senha e não aceita | O GitHub não aceita senha: faça login pelo VS Code (Source Control) ou rode `gh auth login`. |
 
 ## Trabalhando no projeto (pessoas e IAs)
 
