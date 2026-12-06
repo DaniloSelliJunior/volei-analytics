@@ -7,9 +7,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import br.ufscar.voleianalytics.model.Estatistica;
 import br.ufscar.voleianalytics.model.EventoEsportivo;
+import br.ufscar.voleianalytics.model.FiltrosDashboard;
 import br.ufscar.voleianalytics.model.Fundamento;
 import br.ufscar.voleianalytics.model.Jogador;
 import br.ufscar.voleianalytics.model.SetPartida;
+import br.ufscar.voleianalytics.model.StatusEvento;
 
 public interface EstatisticaDAO extends JpaRepository<Estatistica, Long> {
 
@@ -37,5 +39,19 @@ public interface EstatisticaDAO extends JpaRepository<Estatistica, Long> {
                         evento.getId(), jogador.getId(), fundamento, classificacao);
 
         return existente.orElseGet(() -> new Estatistica(jogador, evento, set, fundamento, classificacao, 0));
+    }
+
+    // ---------- TR.09: filtros no dashboard de desempenho ----------
+
+    List<Estatistica> findByEventoInstituicaoIdAndEventoStatus(Long instituicaoId, StatusEvento status);
+
+    /**
+     * Nome usado nos diagramas da TR.09: estatísticas dos eventos ENCERRADOS da instituição
+     * (TR.05 RN-2, RNG-4) cujo evento atende aos filtros (FiltrosDashboard.aceita).
+     */
+    default List<Estatistica> buscarPorFiltros(Long instituicaoId, FiltrosDashboard filtros) {
+        return findByEventoInstituicaoIdAndEventoStatus(instituicaoId, StatusEvento.ENCERRADO).stream()
+                .filter(e -> filtros.aceita(e.getEvento()))
+                .toList();
     }
 }

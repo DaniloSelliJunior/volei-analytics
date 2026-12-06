@@ -108,6 +108,23 @@ public class DadosIniciais implements CommandLineRunner {
         // ---------- Treino aberto ----------
         eventoDAO.save(new EventoEsportivo(TipoEvento.TREINO, LocalDateTime.of(2026, 12, 10, 19, 0),
                 "Quadra 2 - UFSCar", null, null, ufscar, treinador));
+
+        // ---------- TR.09: treino encerrado com estatísticas, para o filtro por tipo de evento ----------
+        EventoEsportivo treinoEncerrado = new EventoEsportivo(TipoEvento.TREINO, LocalDateTime.of(2026, 11, 29, 9, 0),
+                "Quadra 2 - UFSCar", null, null, ufscar, treinador);
+        treinoEncerrado.encerrar();
+        treinoEncerrado = eventoDAO.save(treinoEncerrado);
+        for (Jogador jogador : jogadores) {
+            for (Fundamento f : jogador.getPosicao().fundamentosPermitidos()) {
+                List<String> classes = f.getClassificacoes();
+                for (int i = 0; i < classes.size(); i++) {
+                    int qtd = (jogador.getNumeroCamisa() + i * 2) % 4; // valores fixos, sem sorteio
+                    if (qtd > 0) {
+                        estatisticaDAO.save(new Estatistica(jogador, treinoEncerrado, null, f, classes.get(i), qtd));
+                    }
+                }
+            }
+        }
     }
 
     /** Monta uma partida e encerra os sets com os placares informados. */

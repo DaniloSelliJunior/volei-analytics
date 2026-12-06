@@ -39,3 +39,25 @@ export const FUNDAMENTO = {
   BLOQUEIO: 'Bloqueio',
   LEVANTAMENTO: 'Levantamento',
 }
+// TR.09: nomes de exibição das classificações de Fundamento.getClassificacoes()
+export const CLASSIFICACAO = {
+  Def: 'Defesa certa',
+  Err_def: 'Erro de defesa',
+  A: 'Passe A',
+  B: 'Passe B',
+  C: 'Passe C',
+  D: 'Passe D',
+  Flu: 'Flutuante',
+  ACE: 'Ace',
+  Via: 'Viagem',
+  Cima: 'Por cima',
+  Fora: 'Fora',
+  Dentro: 'Dentro',
+  Convertido: 'Convertido',
+  Errado: 'Errado',
+  Pipe: 'Pipe',
+  Ponta: 'Ponta',
+  Centro: 'Centro',
+  Oposto: 'Oposto',
+  Errou: 'Errou',
+}
