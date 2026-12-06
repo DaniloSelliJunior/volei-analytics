@@ -162,6 +162,8 @@ Rotas que já existem:
 | POST | `/api/eventos/{idEvento}/sets/encerrar` | TR.10 | encerra o set em andamento: `{"pontosEquipe": 25, "pontosAdversario": 21}` |
 | GET | /api/eventos/{idEvento}/estatisticas | TR.03 | painel de estatísticas do evento (Treinador/Auxiliar) |
 | POST | /api/eventos/{idEvento}/estatisticas/acoes | TR.03 | incrementa/decrementa contador de estatística (Treinador/Auxiliar) |
+| GET | `/api/eventos/{idEvento}/escalacao` | TR.07 | elenco ativo e escalação da partida (Treinador) |
+| PUT | `/api/eventos/{idEvento}/escalacao` | TR.07 | define/atualiza a escalação titular e o líbero (Treinador) |
 
 Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 

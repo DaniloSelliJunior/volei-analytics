@@ -1,0 +1,211 @@
+<mxfile host="app.diagrams.net" agent="DrawIO">
+  <diagram id="diagrama_de_classes_de_projeto_-_tr.07_mvc" name="Diagrama de Classes de Projeto - TR.07 MVC">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1720" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" value="class Diagrama de Classes de Projeto – TR.07 Escalação Titular e Líbero (MVC)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=560;height=28;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontStyle=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1660" height="1180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="view" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;view&amp;raquo;&lt;br&gt;&lt;b&gt;EscalacaoView&lt;/b&gt;" vertex="1">
+          <mxGeometry height="128" width="520" x="500" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="view_methods" parent="view" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ aplicarPainel(dados: PainelEscalacaoDTO): void&lt;br&gt;+ alterarPosicao(codigoPosicao: String, jogadorId: String): void&lt;br&gt;+ submeterEscalacao(evento): void&lt;br&gt;+ exibirMensagem(tipo: String, texto: String): void" vertex="1">
+          <mxGeometry height="88" width="520" y="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctrl" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;controller&amp;raquo;&lt;br&gt;&lt;b&gt;EscalacaoController&lt;/b&gt;" vertex="1">
+          <mxGeometry height="195" width="600" x="460" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_attrs" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- eventoDAO: EventoDAO&lt;br&gt;- jogadorDAO: JogadorDAO&lt;br&gt;- escalacaoDAO: EscalacaoDAO&lt;br&gt;- controleDePermissao: ControleDePermissao" vertex="1">
+          <mxGeometry height="78" width="600" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_sep" parent="ctrl" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="600" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_methods" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ carregarJogadoresAtivos(idEvento: Long, usuarioId: Long): PainelEscalacaoDTO&lt;br&gt;+ salvarEscalacao(idEvento: Long, usuarioId: Long, request: SalvarEscalacaoRequest): PainelEscalacaoDTO&lt;br&gt;- exigirMesmaInstituicao(usuario: Usuario, evento: EventoEsportivo): void" vertex="1">
+          <mxGeometry height="69" width="600" y="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="perm" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;controller&amp;raquo;&lt;br&gt;&lt;b&gt;ControleDePermissao&lt;/b&gt;" vertex="1">
+          <mxGeometry height="82" width="370" x="1220" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="perm_methods" parent="perm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ exigirPerfil(usuarioId: Long, perfisPermitidos: Perfil...): Usuario" vertex="1">
+          <mxGeometry height="42" width="370" y="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jdao" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#F3E8FD;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;DAO&amp;raquo;&lt;br&gt;&lt;b&gt;JogadorDAO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="460" x="50" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="jdao_methods" parent="jdao" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ findByInstituicaoIdAndAtivoTrueOrderByNumeroCamisa(instituicaoId: Long): List&amp;lt;Jogador&amp;gt;&lt;br&gt;+ findById(id: Long): Optional&amp;lt;Jogador&amp;gt;" vertex="1">
+          <mxGeometry height="56" width="460" y="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edao" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#F3E8FD;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;DAO&amp;raquo;&lt;br&gt;&lt;b&gt;EventoDAO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="78" width="320" x="600" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="edao_methods" parent="edao" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ buscarPorId(id: Long): EventoEsportivo" vertex="1">
+          <mxGeometry height="38" width="320" y="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="escdao" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#F3E8FD;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;DAO&amp;raquo;&lt;br&gt;&lt;b&gt;EscalacaoDAO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="360" x="1040" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="escdao_methods" parent="escdao" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ findByEventoId(eventoId: Long): Optional&amp;lt;Escalacao&amp;gt;&lt;br&gt;+ salvar(escalacao: Escalacao): Escalacao" vertex="1">
+          <mxGeometry height="56" width="360" y="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jog" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E9F7EF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;model&amp;raquo;&lt;br&gt;&lt;b&gt;Jogador&lt;/b&gt;" vertex="1">
+          <mxGeometry height="225" width="320" x="60" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="jog_attrs" parent="jog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- id: Long&lt;br&gt;- nome: String&lt;br&gt;- posicao: Posicao&lt;br&gt;- numeroCamisa: int&lt;br&gt;- ativo: boolean&lt;br&gt;- instituicao: Instituicao" vertex="1">
+          <mxGeometry height="110" width="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="jog_sep" parent="jog" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="jog_methods" parent="jog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ getId(): Long&lt;br&gt;+ isAtivo(): boolean&lt;br&gt;+ getInstituicao(): Instituicao" vertex="1">
+          <mxGeometry height="67" width="320" y="158" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inst" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E9F7EF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;model&amp;raquo;&lt;br&gt;&lt;b&gt;Instituicao&lt;/b&gt;" vertex="1">
+          <mxGeometry height="130" width="240" x="100" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_attrs" parent="inst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- id: Long&lt;br&gt;- nome: String" vertex="1">
+          <mxGeometry height="46" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_sep" parent="inst" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_methods" parent="inst" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ getId(): Long" vertex="1">
+          <mxGeometry height="36" width="240" y="94" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ev" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E9F7EF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;model&amp;raquo;&lt;br&gt;&lt;b&gt;EventoEsportivo&lt;/b&gt;" vertex="1">
+          <mxGeometry height="245" width="320" x="560" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_attrs" parent="ev" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- id: Long&lt;br&gt;- tipo: TipoEvento&lt;br&gt;- status: StatusEvento&lt;br&gt;- formato: FormatoDisputa&lt;br&gt;- instituicao: Instituicao" vertex="1">
+          <mxGeometry height="96" width="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_sep" parent="ev" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_methods" parent="ev" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ getId(): Long&lt;br&gt;+ estaAberto(): boolean&lt;br&gt;+ ehPartida(): boolean&lt;br&gt;+ getInstituicao(): Instituicao" vertex="1">
+          <mxGeometry height="101" width="320" y="144" as="geometry" />
+        </mxCell>
+
+        <mxCell id="esc" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E9F7EF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;model&amp;raquo;&lt;br&gt;&lt;b&gt;Escalacao&lt;/b&gt;" vertex="1">
+          <mxGeometry height="260" width="460" x="990" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="esc_attrs" parent="esc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- id: Long&lt;br&gt;- evento: EventoEsportivo&lt;br&gt;- dataDefinicao: LocalDateTime&lt;br&gt;- itens: List&amp;lt;ItemEscalacao&amp;gt;" vertex="1">
+          <mxGeometry height="80" width="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="esc_sep" parent="esc" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="esc_methods" parent="esc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ Escalacao(evento: EventoEsportivo)&lt;br&gt;+ adicionarItem(jogador: Jogador, posicaoQuadra: PosicaoQuadra): void&lt;br&gt;+ posicoesObrigatoriasPreenchidas(): boolean&lt;br&gt;+ possuiJogadorDuplicado(): boolean&lt;br&gt;+ validar(): void&lt;br&gt;+ limparItens(): void&lt;br&gt;+ atualizarDataDefinicao(): void" vertex="1">
+          <mxGeometry height="132" width="460" y="128" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E9F7EF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;model&amp;raquo;&lt;br&gt;&lt;b&gt;ItemEscalacao&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="440" x="560" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="item_attrs" parent="item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="- id: Long&lt;br&gt;- escalacao: Escalacao&lt;br&gt;- posicaoQuadra: PosicaoQuadra&lt;br&gt;- jogador: Jogador" vertex="1">
+          <mxGeometry height="76" width="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="item_sep" parent="item" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="440" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="item_methods" parent="item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="~ ItemEscalacao(escalacao: Escalacao, jogador: Jogador, posicaoQuadra: PosicaoQuadra)&lt;br&gt;+ getJogador(): Jogador&lt;br&gt;+ getPosicaoQuadra(): PosicaoQuadra" vertex="1">
+          <mxGeometry height="66" width="440" y="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="posq" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="&amp;laquo;enumeration&amp;raquo;&lt;br&gt;&lt;b&gt;PosicaoQuadra&lt;/b&gt;" vertex="1">
+          <mxGeometry height="205" width="320" x="1160" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="posq_vals" parent="posq" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="LEVANTADOR, OPOSTO,&lt;br&gt;PONTA_1, PONTA_2,&lt;br&gt;CENTRAL_1, CENTRAL_2,&lt;br&gt;LIBERO" vertex="1">
+          <mxGeometry height="80" width="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="posq_sep" parent="posq" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="posq_methods" parent="posq" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;" value="+ getRotulo(): String&lt;br&gt;+ isObrigatoria(): boolean&lt;br&gt;+ obrigatorias(): List&amp;lt;PosicaoQuadra&amp;gt;" vertex="1">
+          <mxGeometry height="77" width="320" y="128" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_view_ctrl" edge="1" parent="1" source="view" target="ctrl" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="solicita">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_perm" edge="1" parent="1" source="ctrl" target="perm" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;entryX=0;entryY=0.5;" value="valida perfil">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_jdao" edge="1" parent="1" source="ctrl" target="jdao" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" value="consulta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_edao" edge="1" parent="1" source="ctrl" target="edao" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="consulta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_escdao" edge="1" parent="1" source="ctrl" target="escdao" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" value="persiste">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_esc" edge="1" parent="1" source="ctrl" target="esc" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;entryX=1;entryY=0.35;" value="&amp;laquo;use&amp;raquo; instancia / valida">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="391" />
+              <mxPoint x="1600" y="746" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_jdao_jog" edge="1" parent="1" source="jdao" target="jog" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.45;exitY=1;entryX=0.5;entryY=0;" value="&amp;laquo;manipula&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_edao_ev" edge="1" parent="1" source="edao" target="ev" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="&amp;laquo;manipula&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_escdao_esc" edge="1" parent="1" source="escdao" target="esc" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="&amp;laquo;manipula&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_esc_ev" edge="1" parent="1" source="esc" target="ev" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="vincula-se a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_esc_ev1" parent="e_esc_ev" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="1" vertex="1" connectable="0">
+          <mxGeometry x="-0.78" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m_esc_ev2" parent="e_esc_ev" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="1" vertex="1" connectable="0">
+          <mxGeometry x="0.78" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e_esc_item" edge="1" parent="1" source="esc" target="item" style="startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;entryX=0.75;entryY=0;" value="compõe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_esc_item1" parent="e_esc_item" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="1" vertex="1" connectable="0">
+          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m_esc_item2" parent="e_esc_item" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="6..7" vertex="1" connectable="0">
+          <mxGeometry x="0.78" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e_item_jog" edge="1" parent="1" source="item" target="jog" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;edgeStyle=orthogonalEdgeStyle;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.8;" value="escala">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_item_jog1" parent="e_item_jog" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="0..*" vertex="1" connectable="0">
+          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m_item_jog2" parent="e_item_jog" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="1" vertex="1" connectable="0">
+          <mxGeometry x="0.78" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e_item_posq" edge="1" parent="1" source="item" target="posq" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="&amp;laquo;use&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_jog_inst" edge="1" parent="1" source="jog" target="inst" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;rounded=0;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="pertence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_jog_inst1" parent="e_jog_inst" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="0..*" vertex="1" connectable="0">
+          <mxGeometry x="-0.75" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m_jog_inst2" parent="e_jog_inst" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;" value="1" vertex="1" connectable="0">
+          <mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
