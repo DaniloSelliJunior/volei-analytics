@@ -36,7 +36,7 @@ Os requisitos (regras globais, user stories, RNs, RNFs e casos de uso) estão em
 | --- | --- | --- |
 | TR.10 Gerenciar andamento dos sets | Danilo | `/partidas/:id/sets` |
 | TR.03 Registrar estatísticas | Hugo | /eventos/:id/estatisticas |
-| TR.07 Escalação titular e líbero | André | a definir |
+| TR.07 Escalação titular e líbero | André | `/partidas/:id/escalacao` |
 | J.01 Painel de estatísticas do jogador | Felipe | a definir |
 | TR.01 Cadastro de jogadores | Enzo | a definir |
 | a definir | Eduardo | — |
