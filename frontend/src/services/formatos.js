@@ -22,3 +22,20 @@ export function dataHora(iso) {
   const [a, m, d] = data.split('-')
   return `${d}/${m}/${a} ${hora.slice(0, 5)}`
 }
+
+export const POSICAO = {
+  LEVANTADOR: 'Levantador',
+  OPOSTO: 'Oposto',
+  PONTEIRO: 'Ponteiro',
+  CENTRAL: 'Central',
+  LIBERO: 'Líbero',
+}
+
+export const FUNDAMENTO = {
+  DEFESA: 'Defesa',
+  PASSE: 'Passe',
+  SAQUE: 'Saque',
+  ATAQUE: 'Ataque',
+  BLOQUEIO: 'Bloqueio',
+  LEVANTAMENTO: 'Levantamento',
+}

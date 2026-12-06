@@ -40,6 +40,8 @@ export default function InicioView() {
               <td><span className={`etiqueta etiqueta-${e.status.toLowerCase()}`}>{STATUS_EVENTO[e.status]}</span></td>
               <td>
                 {e.tipo === 'PARTIDA' && <Link to={`/partidas/${e.id}/sets`}>Sets (TR.10)</Link>}
+                {e.tipo === 'PARTIDA' && ' · '}
+                <Link to={`/eventos/${e.id}/estatisticas`}>Estatísticas (TR.03)</Link>
               </td>
             </tr>
           ))}

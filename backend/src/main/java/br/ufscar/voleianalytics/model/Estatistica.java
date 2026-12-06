@@ -47,12 +47,42 @@ public class Estatistica {
 
     public Estatistica(Jogador jogador, EventoEsportivo evento, SetPartida set,
                        Fundamento fundamento, String classificacao, int quantidade) {
+        if (quantidade < 0) {
+            throw new RegraNegocioException("A quantidade não pode ser negativa.");
+        }
+        validarFundamentoEClassificacao(jogador, fundamento, classificacao);
         this.jogador = jogador;
         this.evento = evento;
         this.set = set;
         this.fundamento = fundamento;
         this.classificacao = classificacao;
         this.quantidade = quantidade;
+    }
+
+    /**
+     * Incrementa (+) ou decrementa (-) o contador, respeitando mínimo 0 (TR.03 RN-1),
+     * fundamentos permitidos pela posição (TR.03 RN-2) e evento aberto (TR.03 RN-3).
+     */
+    public void atualizarContador(int delta) {
+        if (!evento.estaAberto()) {
+            throw new RegraNegocioException("Evento disponível apenas para leitura.");
+        }
+        validarFundamentoEClassificacao(jogador, fundamento, classificacao);
+        this.quantidade = Math.max(0, this.quantidade + delta);
+    }
+
+    private static void validarFundamentoEClassificacao(Jogador jogador, Fundamento fundamento, String classificacao) {
+        if (jogador == null || fundamento == null) {
+            throw new RegraNegocioException("Jogador e fundamento são obrigatórios.");
+        }
+        if (!jogador.getPosicao().fundamentosPermitidos().contains(fundamento)) {
+            throw new RegraNegocioException(
+                    "O fundamento " + fundamento + " não é permitido para a posição " + jogador.getPosicao() + ".");
+        }
+        if (!fundamento.aceita(classificacao)) {
+            throw new RegraNegocioException(
+                    "Classificação '" + classificacao + "' inválida para o fundamento " + fundamento + ".");
+        }
     }
 
     public Long getId() { return id; }

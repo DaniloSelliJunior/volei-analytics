@@ -160,6 +160,8 @@ Rotas que já existem:
 | GET | `/api/eventos/{idEvento}/sets` | TR.10 | painel de sets da partida |
 | POST | `/api/eventos/{idEvento}/sets` | TR.10 | inicia o próximo set (Treinador) |
 | POST | `/api/eventos/{idEvento}/sets/encerrar` | TR.10 | encerra o set em andamento: `{"pontosEquipe": 25, "pontosAdversario": 21}` |
+| GET | /api/eventos/{idEvento}/estatisticas | TR.03 | painel de estatísticas do evento (Treinador/Auxiliar) |
+| POST | /api/eventos/{idEvento}/estatisticas/acoes | TR.03 | incrementa/decrementa contador de estatística (Treinador/Auxiliar) |
 
 Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 
