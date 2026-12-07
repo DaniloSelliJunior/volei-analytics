@@ -55,9 +55,7 @@ export default function PartidaView() {
       })
       atualizarPainelSets(dados)
       setPlacar({ pontosEquipe: '', pontosAdversario: '' })
-      exibirMensagem('sucesso', dados.formatoConcluido
-        ? `Set ${numero} encerrado. Formato de disputa concluído: a partida já pode ser encerrada.`
-        : `Set ${numero} encerrado.`)
+      exibirMensagem('sucesso', `Set ${numero} encerrado.`)
     } catch (e) {
       exibirMensagem('erro', e.message)
     } finally {
@@ -76,65 +74,90 @@ export default function PartidaView() {
 
   const { evento, sets } = painel
   const nomeEquipe = evento.instituicaoNome
+  const proximoSet = sets.length + 1
 
   return (
     <section className="partida">
-      <p><Link to="/">← Eventos</Link></p>
+      <Link to="/" className="partida-voltar">Voltar para eventos</Link>
       <h1>{nomeEquipe} × {evento.adversario}</h1>
-      <p className="partida-info">
-        {dataHora(evento.dataHora)} · {evento.local} · {FORMATO[evento.formato]} ·{' '}
-        <span className={`etiqueta etiqueta-${evento.status.toLowerCase()}`}>{STATUS_EVENTO[evento.status]}</span>
-      </p>
+      <ul className="partida-info">
+        <li>{dataHora(evento.dataHora)}</li>
+        <li>{evento.local}</li>
+        <li>{FORMATO[evento.formato]}</li>
+        <li><span className={`etiqueta etiqueta-${evento.status.toLowerCase()}`}>{STATUS_EVENTO[evento.status]}</span></li>
+      </ul>
 
-      <div className="placar-geral" aria-label="Sets vencidos">
-        <div><span className="placar-numero">{painel.setsVencidosEquipe}</span><span>{nomeEquipe}</span></div>
-        <span className="placar-x">×</span>
-        <div><span className="placar-numero">{painel.setsVencidosAdversario}</span><span>{evento.adversario}</span></div>
+      <div className="placar" aria-label="Placar da partida">
+        <div className="placar-sets">
+          <div className="placar-lado">
+            <span className="placar-numero">{painel.setsVencidosEquipe}</span>
+            <span className="placar-time">{nomeEquipe}</span>
+          </div>
+          <span className="placar-legenda">sets</span>
+          <div className="placar-lado">
+            <span className="placar-numero">{painel.setsVencidosAdversario}</span>
+            <span className="placar-time">{evento.adversario}</span>
+          </div>
+        </div>
+
+        <ol className="lista-sets">
+          {sets.length === 0 && <li className="set-vazio">Nenhum set iniciado ainda.</li>}
+          {sets.map((s) => (
+            <li key={s.numero} className={s.status === 'EM_ANDAMENTO' ? 'set set-andamento' : 'set'}>
+              <span className="set-nome">Set {s.numero}</span>
+              {s.status === 'EM_ANDAMENTO'
+                ? <span className="set-status">Em andamento</span>
+                : (
+                  <span className="set-placar">
+                    <b className={s.vencedor === 'EQUIPE' ? 'venceu' : ''}>{s.pontosEquipe}</b>
+                    <span aria-hidden="true">–</span>
+                    <b className={s.vencedor === 'ADVERSARIO' ? 'venceu' : ''}>{s.pontosAdversario}</b>
+                    <span className="sr-only">, {s.vencedor === 'EQUIPE' ? nomeEquipe : evento.adversario} venceu</span>
+                  </span>
+                )}
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <Mensagem mensagem={mensagem} />
+      <div className="partida-acao">
+        <Mensagem mensagem={mensagem} />
 
-      <ol className="lista-sets">
-        {sets.length === 0 && <li className="set-vazio">Nenhum set iniciado.</li>}
-        {sets.map((s) => (
-          <li key={s.numero} className={s.status === 'EM_ANDAMENTO' ? 'set set-andamento' : 'set'}>
-            <span className="set-nome">Set {s.numero}</span>
-            {s.status === 'EM_ANDAMENTO'
-              ? <span className="set-status">Em andamento</span>
-              : (
-                <span className="set-placar">
-                  {s.pontosEquipe} × {s.pontosAdversario}
-                  <small>{s.vencedor === 'EQUIPE' ? nomeEquipe : evento.adversario} venceu</small>
-                </span>
-              )}
-          </li>
-        ))}
-      </ol>
+        {painel.setEmAndamento ? (
+          <form className="form-encerrar" onSubmit={clicarEncerrarSet}>
+            <h2>Placar final do set {painel.setEmAndamento}</h2>
+            <div className="form-campos">
+              <label>
+                {nomeEquipe}
+                <input type="number" min="0" inputMode="numeric" required value={placar.pontosEquipe}
+                  onChange={(e) => setPlacar({ ...placar, pontosEquipe: e.target.value })} />
+              </label>
+              <span className="form-x" aria-hidden="true">×</span>
+              <label>
+                {evento.adversario}
+                <input type="number" min="0" inputMode="numeric" required value={placar.pontosAdversario}
+                  onChange={(e) => setPlacar({ ...placar, pontosAdversario: e.target.value })} />
+              </label>
+              <button type="submit" disabled={enviando}>Encerrar set {painel.setEmAndamento}</button>
+            </div>
+          </form>
+        ) : !painel.formatoConcluido && (
+          <div className="iniciar">
+            <p>{sets.length === 0 ? 'A partida ainda não começou.' : `Set ${sets.length} encerrado. Quando a equipe voltar para a quadra, inicie o próximo.`}</p>
+            <button className="botao-iniciar" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
+              Iniciar set {proximoSet}
+            </button>
+          </div>
+        )}
 
-      {painel.setEmAndamento ? (
-        <form className="form-encerrar" onSubmit={clicarEncerrarSet}>
-          <h2>Encerrar set {painel.setEmAndamento}</h2>
-          <label>
-            {nomeEquipe}
-            <input type="number" min="0" required value={placar.pontosEquipe}
-              onChange={(e) => setPlacar({ ...placar, pontosEquipe: e.target.value })} />
-          </label>
-          <label>
-            {evento.adversario}
-            <input type="number" min="0" required value={placar.pontosAdversario}
-              onChange={(e) => setPlacar({ ...placar, pontosAdversario: e.target.value })} />
-          </label>
-          <button type="submit" disabled={enviando}>Encerrar set</button>
-        </form>
-      ) : !painel.formatoConcluido && (
-        <button className="botao-iniciar" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
-          Iniciar set {sets.length + 1}
-        </button>
-      )}
-
-      {painel.formatoConcluido && (
-        <p className="aviso">Formato de disputa concluído. Não é possível iniciar novos sets (TR.10 RN-3).</p>
-      )}
+        {painel.formatoConcluido && (
+          <p className="aviso">
+            {painel.setsVencidosEquipe > painel.setsVencidosAdversario ? nomeEquipe : evento.adversario} venceu
+            por {Math.max(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} a {Math.min(painel.setsVencidosEquipe, painel.setsVencidosAdversario)}.
+            O formato de disputa foi atingido, então não dá para iniciar outro set.
+          </p>
+        )}
+      </div>
     </section>
   )
 }

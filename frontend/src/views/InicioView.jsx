@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Mensagem from '../components/Mensagem'
 import { api } from '../services/api'
 import { dataHora, FORMATO, STATUS_EVENTO, TIPO_EVENTO } from '../services/formatos'
+import './InicioView.css'
 
 // Tela inicial: lista os eventos com atalhos para as telas de cada user story.
 export default function InicioView() {
@@ -17,8 +18,10 @@ export default function InicioView() {
 
   return (
     <section>
-      <h1>Eventos esportivos</h1>
-      <p><Link to="/dashboard">Desempenho da equipe (TR.09)</Link></p>
+      <div className="inicio-cabecalho">
+        <h1>Eventos esportivos</h1>
+        <Link to="/dashboard" className="botao-link">Desempenho da equipe</Link>
+      </div>
       <Mensagem mensagem={mensagem} />
       <table className="tabela">
         <thead>
@@ -40,11 +43,11 @@ export default function InicioView() {
               <td>{FORMATO[e.formato] ?? '—'}</td>
               <td><span className={`etiqueta etiqueta-${e.status.toLowerCase()}`}>{STATUS_EVENTO[e.status]}</span></td>
               <td>
-                {e.tipo === 'PARTIDA' && <Link to={`/partidas/${e.id}/escalacao`}>Escalação (TR.07)</Link>}
-                {e.tipo === 'PARTIDA' && ' · '}
-                {e.tipo === 'PARTIDA' && <Link to={`/partidas/${e.id}/sets`}>Sets (TR.10)</Link>}
-                {e.tipo === 'PARTIDA' && ' · '}
-                <Link to={`/eventos/${e.id}/estatisticas`}>Estatísticas (TR.03)</Link>
+                <div className="acoes">
+                  {e.tipo === 'PARTIDA' && <Link className="botao-link pequeno" to={`/partidas/${e.id}/escalacao`}>Escalação</Link>}
+                  {e.tipo === 'PARTIDA' && <Link className="botao-link pequeno" to={`/partidas/${e.id}/sets`}>Sets</Link>}
+                  <Link className="botao-link pequeno" to={`/eventos/${e.id}/estatisticas`}>Estatísticas</Link>
+                </div>
               </td>
             </tr>
           ))}
