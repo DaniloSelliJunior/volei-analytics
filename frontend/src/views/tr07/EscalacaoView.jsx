@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Mensagem from '../../components/Mensagem'
 import AbasPartida from '../../components/AbasPartida'
 import { api } from '../../services/api'
-import { dataHora, FORMATO, POSICAO, STATUS_EVENTO } from '../../services/formatos'
+import { data, dataHora, FORMATO, POSICAO, STATUS_EVENTO } from '../../services/formatos'
 import './EscalacaoView.css'
 
 /**
@@ -110,7 +110,7 @@ export default function EscalacaoView() {
   if (!painel) {
     return (
       <section>
-        <p><Link to="/">← Eventos</Link></p>
+        <Link to="/" className="voltar">‹ Eventos</Link>
         <Mensagem mensagem={mensagem} />
         {!mensagem && <p>Carregando escalação…</p>}
       </section>
@@ -125,15 +125,17 @@ export default function EscalacaoView() {
 
   return (
     <section className="escalacao">
-      <p><Link to="/">← Eventos</Link></p>
-      <h1>Escalação — {evento.instituicaoNome} × {evento.adversario}</h1>
-      <p className="escalacao-info">
-        {dataHora(evento.dataHora)} · {evento.local} · {FORMATO[evento.formato]} ·{' '}
+      <Link to="/" className="voltar">‹ Eventos</Link>
+      <div className="cabecalho-pagina">
+        <div>
+          <p className="eyebrow sobretitulo">Partida · {data(evento.dataHora)} · {FORMATO[evento.formato]}</p>
+          <h1>{evento.instituicaoNome} vs {evento.adversario}</h1>
+        </div>
         <span className={`etiqueta etiqueta-${evento.status.toLowerCase()}`}>{STATUS_EVENTO[evento.status]}</span>
-        {painel.dataDefinicao && (
-          <span className="escalacao-data"> · Definida em {dataHora(painel.dataDefinicao)}</span>
-        )}
-      </p>
+      </div>
+      {painel.dataDefinicao && (
+        <p className="suave escalacao-data">Escalação definida em {dataHora(painel.dataDefinicao)}</p>
+      )}
       <AbasPartida idEvento={idEvento} />
 
       <Mensagem mensagem={mensagem} />

@@ -1,9 +1,6 @@
-.escalacao-info {
-  color: var(--texto-suave);
-}
-
 .escalacao-data {
-  font-size: 13px;
+  font-size: 14px;
+  margin: 8px 0 0;
 }
 
 .aviso-duplicado {
