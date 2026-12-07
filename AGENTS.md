@@ -170,6 +170,8 @@ Rotas que já existem:
 | POST | `/api/jogadores` | TR.01 | cadastra jogador e a conta de login dele: `{"nome", "apelido", "posicao", "posicoesSecundarias": [], "numeroCamisa", "email", "senha", "tamanhoCamisa", "dataNascimento": "2004-05-10", "descricao"}` (Treinador) |
 | PATCH | `/api/jogadores/{idJogador}/desativar` | TR.01 | desativa o atleta e libera o número da camisa (Treinador) |
 | DELETE | `/api/jogadores/{idJogador}` | TR.01 | exclui jogador sem estatísticas e sem escalação; com estatísticas responde 422 (RN-3) (Treinador) |
+| GET | `/api/jogadores/eu/painel` | J.01 | painel do próprio jogador logado: gráficos individuais (só fundamentos da posição) e médias da equipe, dos eventos encerrados (Jogador) |
+| GET | `/api/jogadores/{idJogador}/painel` | J.01 | painel de um jogador; bloqueia o acesso ao painel de outro jogador com 403 e registra no log de segurança (RN-3) (Jogador) |
 
 Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 

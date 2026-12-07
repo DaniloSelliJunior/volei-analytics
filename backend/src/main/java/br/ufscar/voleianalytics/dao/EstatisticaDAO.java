@@ -55,6 +55,20 @@ public interface EstatisticaDAO extends JpaRepository<Estatistica, Long> {
                 .toList();
     }
 
+    // ---------- J.01: painel de estatísticas do jogador (somente leitura, só eventos encerrados) ----------
+
+    List<Estatistica> findByJogadorIdAndEventoStatus(Long jogadorId, StatusEvento status);
+
+    /** Nome usado no diagrama da J.01 (RN-1): estatísticas do próprio jogador em eventos ENCERRADOS. */
+    default List<Estatistica> buscarEstatisticasIndividuais(Long jogadorId) {
+        return findByJogadorIdAndEventoStatus(jogadorId, StatusEvento.ENCERRADO);
+    }
+
+    /** Nome usado no diagrama da J.01 (RN-1): estatísticas de toda a equipe (Instituição) em eventos ENCERRADOS. */
+    default List<Estatistica> buscarEstatisticasDaEquipe(Long instituicaoId) {
+        return findByEventoInstituicaoIdAndEventoStatus(instituicaoId, StatusEvento.ENCERRADO);
+    }
+
     // ---------- TR.01: cadastro de jogadores ----------
 
     boolean existsByJogadorId(Long jogadorId);

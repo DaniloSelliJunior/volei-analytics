@@ -6,6 +6,7 @@ import EstatisticaView from './views/tr03/EstatisticaView'
 import EscalacaoView from './views/tr07/EscalacaoView'
 import DashboardView from './views/tr09/DashboardView'
 import JogadorView from './views/tr01/JogadorView'
+import PainelJogadorView from './views/j01/PainelJogadorView'
 
 // Rotas do sistema. Cada user story adiciona a sua rota aqui (uma linha) e a pasta em src/views/<us>/.
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <nav className="menu" aria-label="Principal">
             <NavLink to="/" end>Início</NavLink>
             <NavLink to="/dashboard">Desempenho da equipe</NavLink>
+            <NavLink to="/jogadores/eu/painel">Meu desempenho</NavLink>
             <NavLink to="/elenco">Jogadores</NavLink>
           </nav>
         </div>
@@ -42,7 +44,8 @@ export default function App() {
           <Route path="/eventos/:idEvento/estatisticas" element={<EstatisticaView />} />
           {/* TR.07 - André */}
           <Route path="/partidas/:idEvento/escalacao" element={<EscalacaoView />} />
-          {/* J.01 - Felipe | TR.01 - Enzo: adicionar abaixo */}
+          {/* J.01 - Felipe */}
+          <Route path="/jogadores/:idJogador/painel" element={<PainelJogadorView />} />
           <Route path="/dashboard" element={<DashboardView />} /> {/* TR.09 - Eduardo */}
           <Route path="/elenco" element={<JogadorView />} /> {/* TR.01 - Enzo */}
 
