@@ -23,6 +23,13 @@ export function dataHora(iso) {
   return `${d}/${m}/${a} ${hora.slice(0, 5)}`
 }
 
+// TR.01: data sem hora (ex.: dataNascimento "2004-05-10" → "10/05/2004")
+export function data(iso) {
+  if (!iso) return ''
+  const [a, m, d] = iso.split('-')
+  return `${d}/${m}/${a}`
+}
+
 export const POSICAO = {
   LEVANTADOR: 'Levantador',
   OPOSTO: 'Oposto',
@@ -82,6 +89,6 @@ export function diaEMes(iso) {
   return { dia: d, mes: MESES[Number(m) - 1] }
 }
 
-export function data(iso) {
-  return dataHora(iso).split(' ')[0]
+export function dataSimples(iso) {
+  return iso.slice(0, 10).split('-').reverse().join('/')
 }

@@ -109,8 +109,8 @@ Estas classes já existem e são de todos. **Pode adicionar** campo ou método n
 | --- | --- | --- |
 | `Instituicao` | nome, email, telefone, endereco, eventosPublicos | — |
 | `Usuario` | nome, email, senha, perfil (`Perfil`), instituicao | — |
-| `Jogador` | nome, apelido, posicao (`Posicao`), numeroCamisa, tamanhoCamisa, dataNascimento, ativo, instituicao, usuario | — |
 | `EventoEsportivo` | tipo (`TipoEvento`), dataHora, local, adversario, status (`StatusEvento`), formato (`FormatoDisputa`), instituicao, criadoPor, sets | `estaAberto()`, `ehPartida()`, `obterSetEmAndamento()`, `contarSetsVencidos(lado)`, `formatoConcluido()`, `criarProximoSet()`, `encerrarSetEmAndamento(pe, pa)`, `encerrar()`, `cancelar()` |
+| `Jogador` | nome, apelido, posicao (`Posicao`), numeroCamisa, tamanhoCamisa, dataNascimento, ativo, instituicao, usuario; TR.01: descricao, posicoesSecundarias (`List<Posicao>`, a principal continua em `posicao`) | TR.01: `validarDadosObrigatorios(...)` (static), `validarExclusao(possuiEstatisticas, estaEscalado)`, `desativar()`, `pertenceA(instituicao)` |
 | `SetPartida` | numero, status (`StatusSet`), pontosEquipe, pontosAdversario, evento | `encerrar(pe, pa)`, `getVencedor()` |
 | `Estatistica` | jogador, evento, set, fundamento (`Fundamento`), classificacao, quantidade | (lógica é da TR.03) |
 | `LogSistema` | tipo (`TipoLog`: SISTEMA, SEGURANCA), usuario, acao, descricao, dataHora | gravar só com `LogSistemaDAO.registrar(tipo, usuario, acao, descricao)` |
@@ -166,6 +166,10 @@ Rotas que já existem:
 | GET | `/api/eventos/{idEvento}/escalacao` | TR.07 | elenco ativo e escalação da partida (Treinador) |
 | PUT | `/api/eventos/{idEvento}/escalacao` | TR.07 | define/atualiza a escalação titular e o líbero (Treinador) |
 | GET | `/api/dashboard?dataInicio=&dataFim=&nomeAdversario=&tipoEvento=` | TR.09 | dashboard da equipe com filtros opcionais: totais por fundamento/classificação dos eventos encerrados (Treinador) |
+| GET | `/api/jogadores` | TR.01 | elenco da Instituição do Treinador, ativos e desativados (Treinador) |
+| POST | `/api/jogadores` | TR.01 | cadastra jogador e a conta de login dele: `{"nome", "apelido", "posicao", "posicoesSecundarias": [], "numeroCamisa", "email", "senha", "tamanhoCamisa", "dataNascimento": "2004-05-10", "descricao"}` (Treinador) |
+| PATCH | `/api/jogadores/{idJogador}/desativar` | TR.01 | desativa o atleta e libera o número da camisa (Treinador) |
+| DELETE | `/api/jogadores/{idJogador}` | TR.01 | exclui jogador sem estatísticas e sem escalação; com estatísticas responde 422 (RN-3) (Treinador) |
 
 Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 

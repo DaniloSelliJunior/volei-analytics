@@ -47,6 +47,7 @@ export default function InicioView() {
       <p className="eyebrow sobretitulo">Vôlei UFSCar</p>
       <h1>Eventos</h1>
       <p className="suave">Partidas e treinos da equipe. Abra um evento para acompanhar o jogo ou rever os números.</p>
+      <p><Link to="/elenco">Elenco de jogadores (TR.01)</Link></p>
       <Mensagem mensagem={mensagem} />
 
       <ul className="lista-eventos">
