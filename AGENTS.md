@@ -109,7 +109,7 @@ Estas classes já existem e são de todos. **Pode adicionar** campo ou método n
 | `Instituicao` | nome, email, telefone, endereco, eventosPublicos | — |
 | `Usuario` | nome, email, senha, perfil (`Perfil`), instituicao | — |
 | `Jogador` | nome, apelido, posicao (`Posicao`), numeroCamisa, tamanhoCamisa, dataNascimento, ativo, instituicao, usuario | — |
-| `EventoEsportivo` | tipo (`TipoEvento`), dataHora, local, adversario, status (`StatusEvento`), formato (`FormatoDisputa`), instituicao, criadoPor, sets | `estaAberto()`, `ehPartida()`, `obterSetEmAndamento()`, `contarSetsVencidos(lado)`, `formatoConcluido()`, `criarProximoSet()`, `encerrar()`, `cancelar()` |
+| `EventoEsportivo` | tipo (`TipoEvento`), dataHora, local, adversario, status (`StatusEvento`), formato (`FormatoDisputa`), instituicao, criadoPor, sets | `estaAberto()`, `ehPartida()`, `obterSetEmAndamento()`, `contarSetsVencidos(lado)`, `formatoConcluido()`, `criarProximoSet()`, `encerrarSetEmAndamento(pe, pa)`, `encerrar()`, `cancelar()` |
 | `SetPartida` | numero, status (`StatusSet`), pontosEquipe, pontosAdversario, evento | `encerrar(pe, pa)`, `getVencedor()` |
 | `Estatistica` | jogador, evento, set, fundamento (`Fundamento`), classificacao, quantidade | (lógica é da TR.03) |
 | `LogSistema` | tipo (`TipoLog`: SISTEMA, SEGURANCA), usuario, acao, descricao, dataHora | gravar só com `LogSistemaDAO.registrar(tipo, usuario, acao, descricao)` |
