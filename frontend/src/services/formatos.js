@@ -23,10 +23,10 @@ export function dataHora(iso) {
   return `${d}/${m}/${a} ${hora.slice(0, 5)}`
 }
 
-// TR.01: data sem hora (ex.: dataNascimento "2004-05-10" → "10/05/2004")
+// Só a data, com ou sem hora no texto: "2004-05-10" ou "2026-12-12T15:00:00" → "10/05/2004" / "12/12/2026"
 export function data(iso) {
   if (!iso) return ''
-  const [a, m, d] = iso.split('-')
+  const [a, m, d] = iso.slice(0, 10).split('-')
   return `${d}/${m}/${a}`
 }
 
@@ -89,6 +89,7 @@ export function diaEMes(iso) {
   return { dia: d, mes: MESES[Number(m) - 1] }
 }
 
+// TR.01: mesmo resultado de data(); mantida porque a JogadorView usa
 export function dataSimples(iso) {
-  return iso.slice(0, 10).split('-').reverse().join('/')
+  return data(iso)
 }

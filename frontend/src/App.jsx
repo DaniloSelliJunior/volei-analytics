@@ -29,6 +29,7 @@ export default function App() {
           <nav className="menu" aria-label="Principal">
             <NavLink to="/" end>Início</NavLink>
             <NavLink to="/dashboard">Desempenho da equipe</NavLink>
+            <NavLink to="/elenco">Jogadores</NavLink>
           </nav>
         </div>
       </header>
