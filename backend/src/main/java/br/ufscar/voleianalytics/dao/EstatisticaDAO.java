@@ -54,4 +54,13 @@ public interface EstatisticaDAO extends JpaRepository<Estatistica, Long> {
                 .filter(e -> filtros.aceita(e.getEvento()))
                 .toList();
     }
+
+    // ---------- TR.01: cadastro de jogadores ----------
+
+    boolean existsByJogadorId(Long jogadorId);
+
+    /** Nome usado nos diagramas da TR.01 (RN-3). */
+    default boolean possuiEstatisticasVinculadas(Long idJogador) {
+        return existsByJogadorId(idJogador);
+    }
 }
