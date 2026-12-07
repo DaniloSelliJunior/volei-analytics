@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../services/api'
 import { definirUsuarioId, obterUsuarioId } from '../services/usuarioLogado'
+import { PERFIL } from '../services/formatos'
 
 // "Entrar como": substitui o login no protótipo.
 export default function SeletorUsuario() {
@@ -19,12 +20,12 @@ export default function SeletorUsuario() {
 
   return (
     <label className="seletor-usuario">
-      Entrar como{' '}
+      <span className="eyebrow">Entrar como</span>
       <select value={atual} onChange={trocar}>
         <option value="">Visitante</option>
         {usuarios.map((u) => (
           <option key={u.id} value={u.id}>
-            {u.nome} ({u.perfil})
+            {u.nome} ({PERFIL[u.perfil] ?? u.perfil})
           </option>
         ))}
       </select>

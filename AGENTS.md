@@ -79,6 +79,7 @@ volei-analytics/
 ├── AGENTS.md                ← este contrato
 ├── CLAUDE.md, GEMINI.md     ← apontam para este arquivo
 ├── docs/requisitos.md       ← RNGs, user stories, RNs, RNFs e casos de uso (leia antes de codar)
+├── docs/identidade-visual.md ← cores, fontes, classes e componentes das telas
 ├── docs/diagramas/<us>/     ← .drawio e .png de cada user story
 ├── backend/
 │   ├── pom.xml
@@ -92,7 +93,7 @@ volei-analytics/
     └── src/
         ├── App.jsx          ← rotas (cada US acrescenta a sua)
         ├── services/        ← api.js, usuarioLogado.js, formatos.js
-        ├── components/      ← componentes compartilhados (Mensagem, SeletorUsuario)
+        ├── components/      ← componentes compartilhados (Mensagem, SeletorUsuario, AbasPartida)
         └── views/
             ├── InicioView.jsx
             └── <us>/        ← ex.: tr10/PartidaView.jsx + PartidaView.css
@@ -173,9 +174,10 @@ Ao criar rotas novas, acrescente-as nesta tabela no mesmo PR.
 - Cada user story tem sua pasta em `src/views/<us>/` e **uma linha de rota** em `App.jsx`. Não mexer nas rotas dos outros.
 - O componente principal tem o nome da classe «view» do seu diagrama (ex.: `PartidaView`), e as funções que respondem ao usuário têm os nomes dos métodos do diagrama (ex.: `clicarIniciarSet`).
 - Acesso ao backend **só** por `api.get/post/put/patch/delete` de `src/services/api.js` (já trata header, erro e falta de conexão). Erros chegam como `Error` com a mensagem do backend.
-- Mensagens ao usuário com o componente `Mensagem` (`{ tipo: 'erro' | 'sucesso', texto }`).
+- Mensagens ao usuário com o componente `Mensagem` (`{ tipo: 'erro' | 'sucesso' | 'aviso' | 'info', texto, titulo? }`).
+- Telas de uma partida (TR.10, TR.03, TR.07) mostram `<AbasPartida idEvento={id} />` no topo para navegar entre Sets, Estatísticas e Escalação.
 - Textos dos enums com `src/services/formatos.js` (acrescente lá o que faltar).
-- Estilo: CSS próprio da view (`MinhaView.css`) usando as variáveis de `index.css` (`--destaque`, `--borda`, etc.). Não alterar `index.css` sem combinar.
+- Estilo: seguir a identidade visual de [`docs/identidade-visual.md`](docs/identidade-visual.md). CSS próprio da view (`MinhaView.css`) usando as variáveis e classes de `index.css` (`--destaque`, `--bola`, `cartao`, `botao-destaque`, etc.); não usar cor fixa quando existir variável. Não alterar `index.css` sem combinar.
 
 ## 10. Dados iniciais
 

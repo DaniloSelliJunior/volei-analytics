@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import AbasPartida from '../../components/AbasPartida'
 import Mensagem from '../../components/Mensagem'
 import { api } from '../../services/api'
-import { dataHora, FORMATO, STATUS_EVENTO } from '../../services/formatos'
+import { data, FORMATO, SETS_MAXIMOS, SETS_PARA_VENCER, STATUS_EVENTO } from '../../services/formatos'
 import './PartidaView.css'
 
 /**
@@ -75,46 +76,56 @@ export default function PartidaView() {
   const { evento, sets } = painel
   const nomeEquipe = evento.instituicaoNome
   const proximoSet = sets.length + 1
+  const totalSets = SETS_MAXIMOS[evento.formato] ?? sets.length
+  const vagas = Array.from({ length: Math.max(totalSets, sets.length) }, (_, i) => sets[i] ?? { numero: i + 1, futuro: true })
+  const vencedor = painel.setsVencidosEquipe > painel.setsVencidosAdversario ? nomeEquipe : evento.adversario
 
   return (
     <section className="partida">
-      <Link to="/" className="partida-voltar">Voltar para eventos</Link>
-      <h1>{nomeEquipe} × {evento.adversario}</h1>
-      <ul className="partida-info">
-        <li>{dataHora(evento.dataHora)}</li>
-        <li>{evento.local}</li>
-        <li>{FORMATO[evento.formato]}</li>
-        <li><span className={`etiqueta etiqueta-${evento.status.toLowerCase()}`}>{STATUS_EVENTO[evento.status]}</span></li>
-      </ul>
+      <Link to="/" className="voltar">‹ Eventos</Link>
+      <div className="cabecalho-pagina">
+        <div>
+          <p className="eyebrow sobretitulo">Partida · {data(evento.dataHora)} · {FORMATO[evento.formato]}</p>
+          <h1>{nomeEquipe} vs {evento.adversario}</h1>
+        </div>
+        <span className={`etiqueta etiqueta-${evento.status.toLowerCase()}`}>{STATUS_EVENTO[evento.status]}</span>
+      </div>
+      <AbasPartida idEvento={idEvento} />
 
-      <div className="placar" aria-label="Placar da partida">
+      <div className="placar painel-escuro" aria-label="Placar da partida">
+        <p className="eyebrow placar-legenda">
+          Sets vencidos · {FORMATO[evento.formato]} · vence quem fizer {SETS_PARA_VENCER[evento.formato]}
+        </p>
         <div className="placar-sets">
-          <div className="placar-lado">
-            <span className="placar-numero">{painel.setsVencidosEquipe}</span>
+          <div className="placar-lado placar-nos">
+            <span className="eyebrow placar-papel">Nossa equipe</span>
             <span className="placar-time">{nomeEquipe}</span>
           </div>
-          <span className="placar-legenda">sets</span>
+          <span className="digitos placar-numeros">
+            <span className="nosso">{painel.setsVencidosEquipe}</span>
+            <span className="vezes">×</span>
+            <span>{painel.setsVencidosAdversario}</span>
+          </span>
           <div className="placar-lado">
-            <span className="placar-numero">{painel.setsVencidosAdversario}</span>
+            <span className="eyebrow placar-papel">Adversário</span>
             <span className="placar-time">{evento.adversario}</span>
           </div>
         </div>
 
         <ol className="lista-sets">
-          {sets.length === 0 && <li className="set-vazio">Nenhum set iniciado ainda.</li>}
-          {sets.map((s) => (
-            <li key={s.numero} className={s.status === 'EM_ANDAMENTO' ? 'set set-andamento' : 'set'}>
-              <span className="set-nome">Set {s.numero}</span>
-              {s.status === 'EM_ANDAMENTO'
-                ? <span className="set-status">Em andamento</span>
-                : (
-                  <span className="set-placar">
-                    <b className={s.vencedor === 'EQUIPE' ? 'venceu' : ''}>{s.pontosEquipe}</b>
-                    <span aria-hidden="true">–</span>
-                    <b className={s.vencedor === 'ADVERSARIO' ? 'venceu' : ''}>{s.pontosAdversario}</b>
-                    <span className="sr-only">, {s.vencedor === 'EQUIPE' ? nomeEquipe : evento.adversario} venceu</span>
-                  </span>
-                )}
+          {vagas.map((s) => (
+            <li key={s.numero} className={s.futuro ? 'set set-futuro' : s.status === 'EM_ANDAMENTO' ? 'set set-andamento' : 'set'}>
+              <span className="eyebrow set-nome">{s.numero}º set</span>
+              {s.futuro && <span className="set-vazio" aria-label="ainda não jogado">—</span>}
+              {s.status === 'EM_ANDAMENTO' && <span className="etiqueta etiqueta-andamento">Em andamento</span>}
+              {s.status === 'ENCERRADO' && (
+                <span className="digitos set-placar">
+                  <span className={s.vencedor === 'EQUIPE' ? 'venceu' : ''}>{s.pontosEquipe}</span>
+                  <span aria-hidden="true">–</span>
+                  <span className={s.vencedor === 'ADVERSARIO' ? 'venceu' : ''}>{s.pontosAdversario}</span>
+                  <span className="sr-only">, {s.vencedor === 'EQUIPE' ? nomeEquipe : evento.adversario} venceu</span>
+                </span>
+              )}
             </li>
           ))}
         </ol>
@@ -124,38 +135,44 @@ export default function PartidaView() {
         <Mensagem mensagem={mensagem} />
 
         {painel.setEmAndamento ? (
-          <form className="form-encerrar" onSubmit={clicarEncerrarSet}>
-            <h2>Placar final do set {painel.setEmAndamento}</h2>
+          <form className="form-encerrar cartao" onSubmit={clicarEncerrarSet}>
+            <h2>Encerrar o {painel.setEmAndamento}º set</h2>
+            <p className="suave">Digite o placar final dos dois lados.</p>
             <div className="form-campos">
               <label>
-                {nomeEquipe}
-                <input type="number" min="0" inputMode="numeric" required value={placar.pontosEquipe}
+                <span className="eyebrow">{nomeEquipe}</span>
+                <input type="number" min="0" inputMode="numeric" required placeholder="0" value={placar.pontosEquipe}
                   onChange={(e) => setPlacar({ ...placar, pontosEquipe: e.target.value })} />
               </label>
               <span className="form-x" aria-hidden="true">×</span>
               <label>
-                {evento.adversario}
-                <input type="number" min="0" inputMode="numeric" required value={placar.pontosAdversario}
+                <span className="eyebrow">{evento.adversario}</span>
+                <input type="number" min="0" inputMode="numeric" required placeholder="0" value={placar.pontosAdversario}
                   onChange={(e) => setPlacar({ ...placar, pontosAdversario: e.target.value })} />
               </label>
-              <button type="submit" disabled={enviando}>Encerrar set {painel.setEmAndamento}</button>
             </div>
+            <button type="submit" className="botao-grande" disabled={enviando}>Encerrar set</button>
           </form>
         ) : !painel.formatoConcluido && (
-          <div className="iniciar">
-            <p>{sets.length === 0 ? 'A partida ainda não começou.' : `Set ${sets.length} encerrado. Quando a equipe voltar para a quadra, inicie o próximo.`}</p>
-            <button className="botao-iniciar" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
-              Iniciar set {proximoSet}
+          <div className="iniciar cartao">
+            <div>
+              <h2>{sets.length === 0 ? 'Partida ainda não começou' : `${sets.length}º set encerrado`}</h2>
+              <p className="suave">{sets.length === 0 ? 'Inicie o 1º set quando as equipes entrarem em quadra.' : 'Quando a equipe voltar para a quadra, inicie o próximo set.'}</p>
+            </div>
+            <button className="botao-iniciar botao-grande" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
+              Iniciar {proximoSet}º set
             </button>
           </div>
         )}
 
         {painel.formatoConcluido && (
-          <p className="aviso">
-            {painel.setsVencidosEquipe > painel.setsVencidosAdversario ? nomeEquipe : evento.adversario} venceu
-            por {Math.max(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} a {Math.min(painel.setsVencidosEquipe, painel.setsVencidosAdversario)}.
-            O formato de disputa foi atingido, então não dá para iniciar outro set.
-          </p>
+          <div className="aviso cartao">
+            <h2>{vencedor} venceu</h2>
+            <p className="suave">
+              Placar final de {Math.max(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} a {Math.min(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} em sets.
+              O formato de disputa foi atingido, então não dá para iniciar outro set.
+            </p>
+          </div>
         )}
       </div>
     </section>

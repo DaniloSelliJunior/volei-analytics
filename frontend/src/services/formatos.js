@@ -61,3 +61,27 @@ export const CLASSIFICACAO = {
   Oposto: 'Oposto',
   Errou: 'Errou',
 }
+
+export const PERFIL = {
+  ADMINISTRADOR: 'Administrador',
+  TREINADOR: 'Treinador',
+  JOGADOR: 'Jogador',
+  AUXILIAR_TECNICO: 'Auxiliar técnico',
+}
+
+// Quantos sets o formato pode ter e quantos é preciso vencer (igual a FormatoDisputa no backend).
+export const SETS_MAXIMOS = { SET_UNICO: 1, MELHOR_DE_3: 3, MELHOR_DE_5: 5 }
+export const SETS_PARA_VENCER = { SET_UNICO: 1, MELHOR_DE_3: 2, MELHOR_DE_5: 3 }
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+// Partes da data para o selo de data dos cartões: { dia: '06', mes: 'dez' }.
+export function diaEMes(iso) {
+  if (!iso) return { dia: '', mes: '' }
+  const [, m, d] = iso.split('T')[0].split('-')
+  return { dia: d, mes: MESES[Number(m) - 1] }
+}
+
+export function data(iso) {
+  return dataHora(iso).split(' ')[0]
+}
