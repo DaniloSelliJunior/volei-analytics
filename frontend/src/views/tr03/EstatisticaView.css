@@ -52,11 +52,19 @@
     border: 1px solid var(--borda);
     border-radius: 8px;
     background: transparent;
+    color: var(--texto);
+    justify-content: flex-start;
     text-align: left;
     cursor: pointer;
 }
 
-.jogador-btn.ativo {
+.jogador-btn:hover:not(:disabled) {
+    background: var(--muted);
+    color: var(--texto);
+}
+
+.jogador-btn.ativo,
+.jogador-btn.ativo:hover:not(:disabled) {
     border-color: var(--destaque);
     background: var(--destaque-fundo);
 }

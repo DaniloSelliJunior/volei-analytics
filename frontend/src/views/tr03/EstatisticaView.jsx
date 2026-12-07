@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Mensagem from '../../components/Mensagem'
+import AbasPartida from '../../components/AbasPartida'
 import { api } from '../../services/api'
 import { dataHora, FUNDAMENTO, POSICAO, STATUS_EVENTO, TIPO_EVENTO } from '../../services/formatos'
 import './EstatisticaView.css'
@@ -107,6 +108,7 @@ export default function EstatisticaView() {
           <span className="badge-set">Set {painel.numeroSetEmAndamento} em andamento</span>
         )}
       </p>
+      <AbasPartida idEvento={idEvento} ehPartida={painel.tipo === 'PARTIDA'} />
 
       <Mensagem mensagem={mensagem} />
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Mensagem from '../../components/Mensagem'
+import AbasPartida from '../../components/AbasPartida'
 import { api } from '../../services/api'
 import { dataHora, FORMATO, POSICAO, STATUS_EVENTO } from '../../services/formatos'
 import './EscalacaoView.css'
@@ -133,6 +134,7 @@ export default function EscalacaoView() {
           <span className="escalacao-data"> · Definida em {dataHora(painel.dataDefinicao)}</span>
         )}
       </p>
+      <AbasPartida idEvento={idEvento} />
 
       <Mensagem mensagem={mensagem} />
 
