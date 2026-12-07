@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor Ator as Treinador / Auxiliar Técnico
+    participant Sistema as :Sistema
+
+    Ator->>+Sistema: Abrir Painel de Inserção de Estatísticas
+    alt Evento com status "Aberto"
+        Sistema-->>-Ator: lista de jogadores, fundamentos por posição e contadores atuais
+        loop Enquanto o evento estiver aberto
+            Ator->>+Sistema: Registrar Ação (jogador, fundamento, classificação, delta)
+            alt Conexão ativa
+                Sistema-->>Ator: contador atualizado
+            else Queda de conexão (RNF-10)
+                Sistema-->>-Ator: alerta amigável
+            end
+        end
+    else Evento "Encerrado" ou "Cancelado"
+        Sistema-->>Ator: mensagem "Evento disponível apenas para leitura."
+    end

@@ -1,0 +1,56 @@
+sequenceDiagram
+    actor Ator as Treinador / Auxiliar Técnico
+    participant View as :EstatisticaView
+    participant Ctrl as :EstatisticaController
+    participant Perm as :ControleDePermissao
+    participant EvDAO as :EventoDAO
+    participant Evento as evento:EventoEsportivo
+    participant JogDAO as :JogadorDAO
+    participant EstDAO as :EstatisticaDAO
+    participant Estat as estat:Estatistica
+    participant LogDAO as :LogSistemaDAO
+
+    Ator->>+View: clicarContador(idJogador, fundamento, classificacao, delta)
+    View->>+Ctrl: registrarAcao(idEvento, usuarioId, req)
+
+    Ctrl->>+Perm: exigirPerfil(usuarioId, TREINADOR, AUXILIAR_TECNICO)
+    Perm-->>-Ctrl: usuarioLogado
+
+    Ctrl->>+EvDAO: buscarPorId(idEvento)
+    EvDAO-->>-Ctrl: evento
+
+    Ctrl->>+Evento: estaAberto()
+    Evento-->>-Ctrl: aberto
+
+    alt aberto == false (Encerrado ou Cancelado)
+        Ctrl-->>View: RegraNegocioException("Evento disponível apenas para leitura.")
+        View->>View: exibirMensagem("erro", "Evento disponível apenas para leitura.")
+    else aberto == true
+        opt evento.ehPartida()
+            Ctrl->>+Evento: obterSetEmAndamento()
+            Evento-->>-Ctrl: setAtual
+            Note over Ctrl: Se setAtual == null, lança RegraNegocioException
+        end
+
+        Ctrl->>+JogDAO: findById(idJogador)
+        JogDAO-->>-Ctrl: jogador
+
+        Ctrl->>+EstDAO: buscarOuCriar(evento, setAtual, jogador, fundamento, classificacao)
+        EstDAO-->>-Ctrl: estat
+
+        Ctrl->>+Estat: atualizarContador(delta)
+        Estat-->>-Ctrl: void
+
+        Ctrl->>+EstDAO: save(estat)
+        EstDAO-->>-Ctrl: estat
+
+        Ctrl->>+LogDAO: registrar(SISTEMA, usuarioLogado, acao, descricao)
+        LogDAO-->>-Ctrl: log
+
+        Ctrl->>+Estat: getQuantidade()
+        Estat-->>-Ctrl: novoValor
+
+        Ctrl-->>-View: AcaoRegistradaDTO(novoValor)
+        View->>View: atualizarContadorTela(idJogador, fundamento, classificacao, novoValor)
+    end
+    deactivate View

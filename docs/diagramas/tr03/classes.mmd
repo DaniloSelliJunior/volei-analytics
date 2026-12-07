@@ -1,0 +1,140 @@
+classDiagram
+    class EstatisticaView {
+        <<view>>
+        +clicarContador(idJogador: Long, fundamento: Fundamento, classificacao: String, delta: int) void
+        +atualizarContadorTela(idJogador: Long, fundamento: Fundamento, classificacao: String, novoValor: int) void
+        +exibirMensagem(tipo: String, texto: String) void
+    }
+
+    class EstatisticaController {
+        <<controller>>
+        +obterPainel(idEvento: Long, usuarioId: Long) PainelEstatisticasDTO
+        +registrarAcao(idEvento: Long, usuarioId: Long, req: RegistrarAcaoRequest) AcaoRegistradaDTO
+    }
+
+    class ControleDePermissao {
+        +exigirPerfil(usuarioId: Long, perfisPermitidos: Perfil...) Usuario
+    }
+
+    class EventoDAO {
+        <<DAO>>
+        +buscarPorId(id: Long) EventoEsportivo
+    }
+
+    class JogadorDAO {
+        <<DAO>>
+        +findById(id: Long) Optional~Jogador~
+        +findByInstituicaoIdAndAtivoTrueOrderByNumeroCamisa(instituicaoId: Long) List~Jogador~
+    }
+
+    class EstatisticaDAO {
+        <<DAO>>
+        +buscarOuCriar(evento: EventoEsportivo, set: SetPartida, jogador: Jogador, fundamento: Fundamento, classificacao: String) Estatistica
+        +save(estat: Estatistica) Estatistica
+    }
+
+    class LogSistemaDAO {
+        <<DAO>>
+        +registrar(tipo: TipoLog, usuario: Usuario, acao: String, descricao: String) LogSistema
+    }
+
+    class EventoEsportivo {
+        <<model>>
+        -id: Long
+        -tipo: TipoEvento
+        -dataHora: LocalDateTime
+        -local: String
+        -adversario: String
+        -status: StatusEvento
+        -formato: FormatoDisputa
+        +estaAberto() boolean
+        +ehPartida() boolean
+        +obterSetEmAndamento() SetPartida
+    }
+
+    class SetPartida {
+        <<model>>
+        -id: Long
+        -numero: int
+        -status: StatusSet
+        +getId() Long
+        +getNumero() int
+    }
+
+    class Jogador {
+        <<model>>
+        -id: Long
+        -nome: String
+        -posicao: Posicao
+        -numeroCamisa: int
+        -ativo: boolean
+    }
+
+    class Posicao {
+        <<enumeration>>
+        LEVANTADOR
+        OPOSTO
+        PONTEIRO
+        CENTRAL
+        LIBERO
+        +fundamentosPermitidos() List~Fundamento~
+    }
+
+    class Fundamento {
+        <<enumeration>>
+        DEFESA
+        PASSE
+        SAQUE
+        ATAQUE
+        BLOQUEIO
+        LEVANTAMENTO
+        +getClassificacoes() List~String~
+        +aceita(classificacao: String) boolean
+    }
+
+    class Estatistica {
+        <<model>>
+        -id: Long
+        -fundamento: Fundamento
+        -classificacao: String
+        -quantidade: int
+        +atualizarContador(delta: int) void
+        +getQuantidade() int
+    }
+
+    class LogSistema {
+        <<model>>
+        -id: Long
+        -tipo: TipoLog
+        -acao: String
+        -descricao: String
+        -dataHora: LocalDateTime
+    }
+
+    class Usuario {
+        <<model>>
+        -id: Long
+        -nome: String
+        -perfil: Perfil
+        +getId() Long
+    }
+
+    EstatisticaView --> EstatisticaController
+    EstatisticaController --> ControleDePermissao
+    EstatisticaController --> EventoDAO
+    EstatisticaController --> JogadorDAO
+    EstatisticaController --> EstatisticaDAO
+    EstatisticaController --> LogSistemaDAO
+
+    EventoDAO ..> EventoEsportivo : usa
+    JogadorDAO ..> Jogador : usa
+    EstatisticaDAO ..> Estatistica : usa
+    LogSistemaDAO ..> LogSistema : usa
+
+    EventoEsportivo "1" *-- "0..*" SetPartida : composto por
+    EventoEsportivo "1" -- "0..*" Estatistica : possui
+    SetPartida "0..1" -- "0..*" Estatistica : segmenta
+    Jogador "1" -- "0..*" Estatistica : tem
+    Jogador --> Posicao
+    Estatistica --> Fundamento
+    LogSistema "0..*" --> "1" Usuario : registrado por
