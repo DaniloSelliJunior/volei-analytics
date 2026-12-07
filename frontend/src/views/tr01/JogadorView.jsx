@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Mensagem from '../../components/Mensagem'
 import { api } from '../../services/api'
-import { data, POSICAO } from '../../services/formatos'
+import { dataSimples, POSICAO } from '../../services/formatos'
 import './JogadorView.css'
 
 const TAMANHOS_CAMISA = ['PP', 'P', 'M', 'G', 'GG', 'XG']
@@ -169,7 +169,7 @@ export default function JogadorView() {
                   {j.posicoesSecundarias.length > 0 && `, ${j.posicoesSecundarias.map((p) => POSICAO[p]).join(', ')}`}
                 </td>
                 <td>{j.tamanhoCamisa ?? '—'}</td>
-                <td>{data(j.dataNascimento) || '—'}</td>
+                <td>{j.dataNascimento ? dataSimples(j.dataNascimento) : '—'}</td>
                 <td>{j.email ?? '—'}</td>
                 <td>
                   <span className={`etiqueta ${j.ativo ? 'etiqueta-aberto' : 'etiqueta-encerrado'}`}>
@@ -182,7 +182,7 @@ export default function JogadorView() {
                       Desativar
                     </button>
                   )}
-                  <button type="button" className="botao-perigo" onClick={() => clicarExcluir(j)} disabled={enviando}>
+                  <button type="button" className="botao-excluir" onClick={() => clicarExcluir(j)} disabled={enviando}>
                     Excluir
                   </button>
                 </td>
