@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Mensagem from '../../components/Mensagem'
 import AbasPartida from '../../components/AbasPartida'
 import { api } from '../../services/api'
-import { dataHora, FUNDAMENTO, POSICAO, STATUS_EVENTO, TIPO_EVENTO } from '../../services/formatos'
+import { data, dataHora, FUNDAMENTO, POSICAO, STATUS_EVENTO, TIPO_EVENTO } from '../../services/formatos'
 import './EstatisticaView.css'
 
 /**
@@ -81,7 +81,7 @@ export default function EstatisticaView() {
   if (!painel) {
     return (
       <section>
-        <p><Link to="/">← Eventos</Link></p>
+        <Link to="/" className="voltar">‹ Eventos</Link>
         <Mensagem mensagem={mensagem} />
         {!mensagem && <p>Carregando painel de estatísticas…</p>}
       </section>
@@ -94,20 +94,23 @@ export default function EstatisticaView() {
 
   return (
     <section className="estatisticas">
-      <p><Link to="/">← Eventos</Link></p>
-      <h1>
-        Estatísticas — {painel.instituicaoNome}
-        {painel.adversario ? ` × ${painel.adversario}` : ''}
-      </h1>
-      <p className="estatisticas-info">
-        {TIPO_EVENTO[painel.tipo]} · {dataHora(painel.dataHora)} · {painel.local} ·{' '}
-        <span className={`etiqueta etiqueta-${painel.status.toLowerCase()}`}>
-          {STATUS_EVENTO[painel.status]}
-        </span>
-        {painel.numeroSetEmAndamento && (
-          <span className="badge-set">Set {painel.numeroSetEmAndamento} em andamento</span>
-        )}
-      </p>
+      <Link to="/" className="voltar">‹ Eventos</Link>
+      <div className="cabecalho-pagina">
+        <div>
+          <p className="eyebrow sobretitulo">
+            {TIPO_EVENTO[painel.tipo]} · {data(painel.dataHora)}{painel.local ? ` · ${painel.local}` : ''}
+          </p>
+          <h1>{painel.adversario ? `${painel.instituicaoNome} vs ${painel.adversario}` : TIPO_EVENTO[painel.tipo]}</h1>
+        </div>
+        <div className="cabecalho-etiquetas">
+          {painel.numeroSetEmAndamento && (
+            <span className="etiqueta etiqueta-andamento">{painel.numeroSetEmAndamento}º set em andamento</span>
+          )}
+          <span className={`etiqueta etiqueta-${painel.status.toLowerCase()}`}>
+            {STATUS_EVENTO[painel.status]}
+          </span>
+        </div>
+      </div>
       <AbasPartida idEvento={idEvento} ehPartida={painel.tipo === 'PARTIDA'} />
 
       <Mensagem mensagem={mensagem} />
