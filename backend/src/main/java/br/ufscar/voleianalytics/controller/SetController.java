@@ -17,7 +17,6 @@ import br.ufscar.voleianalytics.dao.EventoDAO;
 import br.ufscar.voleianalytics.dao.SetPartidaDAO;
 import br.ufscar.voleianalytics.model.EventoEsportivo;
 import br.ufscar.voleianalytics.model.Perfil;
-import br.ufscar.voleianalytics.model.RegraNegocioException;
 import br.ufscar.voleianalytics.model.SetPartida;
 import jakarta.validation.Valid;
 
@@ -54,20 +53,6 @@ public class SetController {
                                     @RequestHeader(ControleDePermissao.HEADER) Long usuarioId) {
         controleDePermissao.exigirPerfil(usuarioId, Perfil.TREINADOR);
         EventoEsportivo evento = eventoDAO.buscarPorId(idEvento);
-        boolean aberto = evento.estaAberto();
-        SetPartida setAtual = evento.obterSetEmAndamento();
-        boolean concluido = evento.formatoConcluido();
-
-        if (!aberto) {
-            throw new RegraNegocioException("A partida não está Aberta.");
-        }
-        if (setAtual != null) {
-            throw new RegraNegocioException("Já existe um set em andamento. Encerre-o antes de iniciar outro.");
-        }
-        if (concluido) {
-            throw new RegraNegocioException("O formato de disputa já foi atingido. Não é possível iniciar outro set.");
-        }
-
         SetPartida novoSet = evento.criarProximoSet();
         setPartidaDAO.inserir(novoSet);
         return PainelSetsDTO.de(evento);
@@ -81,14 +66,7 @@ public class SetController {
                                      @Valid @RequestBody EncerrarSetRequest placar) {
         controleDePermissao.exigirPerfil(usuarioId, Perfil.TREINADOR);
         EventoEsportivo evento = eventoDAO.buscarPorId(idEvento);
-        boolean aberto = evento.estaAberto();
-        SetPartida setAtual = evento.obterSetEmAndamento();
-
-        if (!aberto || setAtual == null) {
-            throw new RegraNegocioException("Não há set em andamento para encerrar nesta partida.");
-        }
-
-        setAtual.encerrar(placar.pontosEquipe(), placar.pontosAdversario());
+        SetPartida setAtual = evento.encerrarSetEmAndamento(placar.pontosEquipe(), placar.pontosAdversario());
         setPartidaDAO.atualizar(setAtual);
         return PainelSetsDTO.de(evento);
     }

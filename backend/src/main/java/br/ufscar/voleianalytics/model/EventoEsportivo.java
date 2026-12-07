@@ -138,6 +138,22 @@ public class EventoEsportivo {
         return novo;
     }
 
+    /**
+     * TR.10 RN-1: encerra o set em andamento com o placar informado.
+     * As regras do placar (sem empate, sem negativo) ficam em SetPartida.encerrar.
+     */
+    public SetPartida encerrarSetEmAndamento(int pontosEquipe, int pontosAdversario) {
+        if (!estaAberto()) {
+            throw new RegraNegocioException("A partida não está Aberta.");
+        }
+        SetPartida setAtual = obterSetEmAndamento();
+        if (setAtual == null) {
+            throw new RegraNegocioException("Não há set em andamento para encerrar nesta partida.");
+        }
+        setAtual.encerrar(pontosEquipe, pontosAdversario);
+        return setAtual;
+    }
+
     // ---------- Getters ----------
 
     public Long getId() { return id; }

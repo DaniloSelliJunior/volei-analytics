@@ -79,4 +79,28 @@ class EventoEsportivoTest {
         e.cancelar();
         assertThrows(RegraNegocioException.class, e::criarProximoSet);
     }
+
+    @Test
+    void encerraOSetEmAndamentoComOPlacar() {
+        EventoEsportivo e = partida(FormatoDisputa.MELHOR_DE_3);
+        SetPartida s = e.criarProximoSet();
+        SetPartida encerrado = e.encerrarSetEmAndamento(25, 21);
+        assertEquals(s, encerrado);
+        assertEquals(StatusSet.ENCERRADO, s.getStatus());
+        assertNull(e.obterSetEmAndamento());
+    }
+
+    @Test
+    void naoEncerraSemSetEmAndamento() {
+        EventoEsportivo e = partida(FormatoDisputa.MELHOR_DE_3);
+        assertThrows(RegraNegocioException.class, () -> e.encerrarSetEmAndamento(25, 21));
+    }
+
+    @Test
+    void naoEncerraSetDePartidaCancelada() {
+        EventoEsportivo e = partida(FormatoDisputa.MELHOR_DE_3);
+        e.criarProximoSet();
+        e.cancelar();
+        assertThrows(RegraNegocioException.class, () -> e.encerrarSetEmAndamento(25, 21));
+    }
 }
