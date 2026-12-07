@@ -1,5 +1,6 @@
 package br.ufscar.voleianalytics.config;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,6 +126,14 @@ public class DadosIniciais implements CommandLineRunner {
                 }
             }
         }
+
+        // ---------- TR.01: jogador desativado, para mostrar que a camisa 9 fica livre (RN-2) ----------
+        Usuario contaPlayerI = usuarioDAO.save(new Usuario("PLAYER_I", "jogador.i@volei.local", SENHA_PADRAO,
+                Perfil.JOGADOR, ufscar));
+        Jogador playerI = new Jogador("PLAYER_I", null, Posicao.OPOSTO, List.of(Posicao.PONTEIRO), 9, "G",
+                LocalDate.of(2003, 8, 21), "Atleta desativado do elenco.", ufscar, contaPlayerI);
+        playerI.desativar();
+        jogadorDAO.save(playerI);
     }
 
     /** Monta uma partida e encerra os sets com os placares informados. */
