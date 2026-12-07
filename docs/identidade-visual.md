@@ -83,3 +83,109 @@ Nada quebra: as variáveis antigas continuam existindo e as telas já pegam as c
 - **J.01 (Felipe) e TR.01 (Enzo):** já começar usando as classes acima; selos `etiqueta-ativo`/`etiqueta-inativo` para jogador.
 
 No Recharts, use os hex da tabela (o `fill` dos gráficos nem sempre aceita `var(--...)`).
+
+## Receitas para copiar
+
+Traduzidas do protótipo do Lovable para o nosso padrão (JSX + CSS da própria view). Copie para a sua pasta e ajuste os nomes ao seu diagrama.
+
+### Contador de toque rápido (TR.03)
+
+Menos à esquerda, número no meio, mais à direita. O botão de mais é azul para acerto, vermelho para erro e azul noite para classificação neutra.
+
+```jsx
+<div className="contador" role="group" aria-label={`${classificacao} de ${jogador.apelido}`}>
+  <button type="button" className="contador-menos" onClick={clicarDecrementar} disabled={valor === 0} aria-label="Diminuir">−</button>
+  <div className="contador-meio">
+    <span className="eyebrow">{classificacao}</span>
+    <span className="digitos">{valor}</span>
+  </div>
+  <button type="button" className={`contador-mais contador-${tom}`} onClick={clicarIncrementar} aria-label="Somar">+</button>
+</div>
+```
+
+```css
+.contador { display: flex; height: 64px; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); overflow: hidden; }
+.contador button { min-height: 0; border-radius: 0; padding: 0; font-size: 24px; }
+.contador-menos { width: 44px; background: none; color: var(--texto-suave); }
+.contador-menos:hover:not(:disabled) { background: var(--muted); color: var(--texto); }
+.contador-meio { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.contador-meio .eyebrow { color: var(--texto-suave); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contador-meio .digitos { font-size: 30px; line-height: 1; }
+.contador-mais { width: 56px; }
+.contador-acerto { background: var(--destaque); }
+.contador-erro { background: var(--erro); }
+.contador-neutro { background: var(--marinho); }
+```
+
+### Quadra da escalação (TR.07)
+
+Rede em cima, 3 posições na frente e 3 no fundo, líbero embaixo. Posição preenchida fica amarela; vazia, tracejada; jogador repetido, vermelha.
+
+```jsx
+<div className="quadra">
+  <div className="quadra-rede eyebrow">Rede</div>
+  <div className="quadra-piso">
+    <div className="quadra-linha">{frente.map(marcador)}</div>
+    <div className="quadra-linha">{fundo.map(marcador)}</div>
+  </div>
+</div>
+// marcador: <div className="marcador"><span className={`marcador-camisa digitos ${jogador ? 'cheio' : ''}`}>{jogador?.numeroCamisa ?? '?'}</span><span className="eyebrow marcador-vaga">{vaga}</span></div>
+```
+
+```css
+.quadra { background: var(--quadra-zona); border-radius: 16px; padding: 20px; box-shadow: var(--sombra-painel); }
+.quadra-rede { display: flex; align-items: center; gap: 8px; color: #fff; margin-bottom: 8px; }
+.quadra-rede::before, .quadra-rede::after { content: ''; flex: 1; height: 4px; border-radius: 2px; background: #fff; }
+.quadra-piso { display: grid; grid-template-rows: 1fr 2fr; aspect-ratio: 1; border: 4px solid #fff; background: var(--quadra-piso); }
+.quadra-linha { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.quadra-linha:first-child { border-bottom: 4px solid #fff; }
+.marcador { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.marcador-camisa { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 2px dashed #fff; color: #fff; font-size: 28px; }
+.marcador-camisa.cheio { border: 2px solid var(--marinho); background: var(--bola); color: var(--marinho); }
+.marcador-camisa.repetido { border-color: var(--erro); background: var(--erro); color: #fff; }
+.marcador-vaga { background: rgba(10, 26, 63, .8); color: #fff; padding: 2px 6px; border-radius: 4px; }
+```
+
+### Pizza em rosca (TR.09, J.01)
+
+Rosca com o total no centro e legenda com quantidade e percentual. Sem registros: mostrar o texto no lugar do gráfico.
+
+```jsx
+<div className="cartao rosca">
+  <h3>{fundamento}</h3>
+  <div className="rosca-corpo">
+    <div className="rosca-grafico">
+      <PieChart width={160} height={160}>
+        <Pie data={fatias} dataKey="valor" nameKey="nome" innerRadius={48} outerRadius={78}
+             paddingAngle={2} stroke="#fff" strokeWidth={2} isAnimationActive={false}>
+          {fatias.map((f, i) => <Cell key={f.nome} fill={CORES[i % CORES.length]} />)}
+        </Pie>
+        <Tooltip />
+      </PieChart>
+      <div className="rosca-total"><span className="digitos">{total}</span><span className="eyebrow">ações</span></div>
+    </div>
+    <ul className="rosca-legenda">
+      {fatias.map((f, i) => (
+        <li key={f.nome}><i style={{ background: CORES[i % CORES.length] }} />{f.nome}
+          <b className="digitos">{f.valor}</b><span className="suave">{Math.round(f.valor * 100 / total)}%</span></li>
+      ))}
+    </ul>
+  </div>
+</div>
+// const CORES = ['#1447E6', '#FFC629', '#F0803A', '#0E9F8A', '#8493B8']  (erro: '#D12C20')
+```
+
+```css
+.rosca h3 { font-family: Barlow, sans-serif; text-transform: none; font-size: 18px; font-weight: 600; }
+.rosca-corpo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.rosca-grafico { position: relative; width: 160px; height: 160px; flex: none; }
+.rosca-total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.rosca-total .digitos { font-size: 36px; line-height: 1; }
+.rosca-legenda { flex: 1; min-width: 160px; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rosca-legenda li { display: grid; grid-template-columns: 14px 1fr auto 40px; align-items: center; gap: 8px; }
+.rosca-legenda i { width: 14px; height: 14px; border-radius: 3px; }
+.rosca-legenda b { font-size: 20px; }
+.rosca-legenda .suave { text-align: right; font-size: 13px; }
+```
+
+Tooltip do Recharts no padrão do guia: `contentStyle={{ background: '#0A1A3F', border: 'none', borderRadius: 10, color: '#fff' }}` e `labelStyle={{ color: '#FFC629' }}`.

@@ -46,7 +46,11 @@
 .form-encerrar input::placeholder { color: var(--borda); }
 .form-x { font-family: var(--fonte-titulo); font-weight: 700; font-size: 32px; color: var(--texto-suave); padding-bottom: 20px; }
 .iniciar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.aviso { border-left: 5px solid var(--bola); }
+.aviso.cartao { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border: 2px solid var(--bola); }
+.aviso > div { flex: 1; min-width: 0; }
+.aviso h2 { font-size: 34px; margin: 2px 0 4px; }
+.aviso-trofeu { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bola); color: var(--marinho); }
+.aviso-trofeu svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 720px) {
   .placar { padding: 22px 16px; }

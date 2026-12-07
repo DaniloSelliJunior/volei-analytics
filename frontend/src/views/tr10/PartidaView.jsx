@@ -37,7 +37,7 @@ export default function PartidaView() {
     try {
       const dados = await api.post(`/eventos/${idEvento}/sets`)
       atualizarPainelSets(dados)
-      exibirMensagem('sucesso', `Set ${dados.setEmAndamento} iniciado.`)
+      exibirMensagem('sucesso', `${dados.setEmAndamento}º set iniciado.`)
     } catch (e) {
       exibirMensagem('erro', e.message)
     } finally {
@@ -56,7 +56,7 @@ export default function PartidaView() {
       })
       atualizarPainelSets(dados)
       setPlacar({ pontosEquipe: '', pontosAdversario: '' })
-      exibirMensagem('sucesso', `Set ${numero} encerrado.`)
+      exibirMensagem('sucesso', `${numero}º set encerrado em ${placar.pontosEquipe}–${placar.pontosAdversario}.`)
     } catch (e) {
       exibirMensagem('erro', e.message)
     } finally {
@@ -153,13 +153,13 @@ export default function PartidaView() {
             </div>
             <button type="submit" className="botao-grande" disabled={enviando}>Encerrar set</button>
           </form>
-        ) : !painel.formatoConcluido && (
+        ) : !painel.formatoConcluido && evento.status === 'ABERTO' && (
           <div className="iniciar cartao">
             <div>
               <h2>{sets.length === 0 ? 'Partida ainda não começou' : `${sets.length}º set encerrado`}</h2>
               <p className="suave">{sets.length === 0 ? 'Inicie o 1º set quando as equipes entrarem em quadra.' : 'Quando a equipe voltar para a quadra, inicie o próximo set.'}</p>
             </div>
-            <button className="botao-iniciar botao-grande" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
+            <button className="botao-iniciar botao-grande botao-destaque" onClick={clicarIniciarSet} disabled={enviando || !painel.podeIniciarSet}>
               Iniciar {proximoSet}º set
             </button>
           </div>
@@ -167,12 +167,19 @@ export default function PartidaView() {
 
         {painel.formatoConcluido && (
           <div className="aviso cartao">
-            <h2>{vencedor} venceu</h2>
-            <p className="suave">
-              Placar final de {Math.max(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} a {Math.min(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} em sets.
-              O formato de disputa foi atingido, então não dá para iniciar outro set.
-            </p>
+            <span className="aviso-trofeu" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg>
+            </span>
+            <div>
+              <p className="eyebrow">Partida decidida</p>
+              <h2>{vencedor} venceu por {Math.max(painel.setsVencidosEquipe, painel.setsVencidosAdversario)} a {Math.min(painel.setsVencidosEquipe, painel.setsVencidosAdversario)}</h2>
+              <p className="suave">O formato {FORMATO[evento.formato]} foi atingido. Não é possível iniciar outro set.</p>
+            </div>
           </div>
+        )}
+
+        {evento.status !== 'ABERTO' && (
+          <Mensagem mensagem={{ tipo: 'info', titulo: `Partida ${STATUS_EVENTO[evento.status].toLowerCase()}`, texto: 'O placar fica disponível só para consulta.' }} />
         )}
       </div>
     </section>
