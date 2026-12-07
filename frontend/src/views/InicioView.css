@@ -1,0 +1,3 @@
+.inicio-cabecalho { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.inicio-cabecalho h1 { margin: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: 6px; }
