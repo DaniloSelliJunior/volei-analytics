@@ -1,0 +1,226 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="sd Diagrama de Sequência de Projeto – J.01 Carregar painel do jogador" id="d1">
+    <mxGraphModel dx="3823" dy="1888" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1980" pageHeight="1130" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=448;height=30;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontStyle=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=13;" value="Diagrama de Sequência de Projeto – J.01 Carregar painel do jogador" vertex="1">
+          <mxGeometry height="1080" width="1663" as="geometry" />
+        </mxCell>
+        <mxCell id="f_alt" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=46;height=20;align=left;verticalAlign=top;spacingLeft=6;spacingTop=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;fontStyle=1;" value="alt" vertex="1">
+          <mxGeometry height="620" width="1623" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="g21" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[idJogadorAlvo ≠ jogadorLogado] (RN-3)" vertex="1">
+          <mxGeometry height="15" width="248" x="80" y="387" as="geometry" />
+        </mxCell>
+        <mxCell id="s22" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=none;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="540" as="sourcePoint" />
+            <mxPoint x="1643" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g23" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[idJogadorAlvo == jogadorLogado] (PC-1, RN-1, RN-2)" vertex="1">
+          <mxGeometry height="15" width="328" x="30" y="547" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=40;outlineConnect=0;size=40;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value="Jogador" vertex="1">
+          <mxGeometry height="1010" width="30" x="60" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="view" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":PainelJogadorView" vertex="1">
+          <mxGeometry height="1010" width="146" x="146" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":PainelJogadorController" vertex="1">
+          <mxGeometry height="1010" width="188" x="348" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="perm" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":ControleDePermissao" vertex="1">
+          <mxGeometry height="1010" width="160" x="592" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="jdao" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":JogadorDAO" vertex="1">
+          <mxGeometry height="1010" width="97" x="808" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edao" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":EstatisticaDAO" vertex="1">
+          <mxGeometry height="1010" width="125" x="961" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ldao" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":LogSistemaDAO" vertex="1">
+          <mxGeometry height="1010" width="118" x="1142" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="jog" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Jogador" vertex="1">
+          <mxGeometry height="1010" width="76" x="1316" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dto" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":PainelJogadorDTO" vertex="1">
+          <mxGeometry height="1010" width="139" x="1448" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="m24" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" y="140" as="sourcePoint" />
+            <mxPoint x="219" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t25" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="abrirPainelJogador() / clique em Meu desempenho" vertex="1">
+          <mxGeometry height="15" width="303" x="-4" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="m26" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="180" as="sourcePoint" />
+            <mxPoint x="442" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t27" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="obterMeuPainel(usuarioId) / obterPainel(idJogador, usuarioId)" vertex="1">
+          <mxGeometry height="15" width="388" x="137" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="m28" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="220" as="sourcePoint" />
+            <mxPoint x="672" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t29" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="exigirPerfil(usuarioId, JOGADOR)" vertex="1">
+          <mxGeometry height="15" width="211" x="452" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="m30" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="260" as="sourcePoint" />
+            <mxPoint x="442" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t31" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="usuario" vertex="1">
+          <mxGeometry height="15" width="80" x="517" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="m32" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="300" as="sourcePoint" />
+            <mxPoint x="856.5" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t33" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="buscarPorUsuario(usuario.id)" vertex="1">
+          <mxGeometry height="15" width="187" x="556" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="m34" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="856.5" y="340" as="sourcePoint" />
+            <mxPoint x="442" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t35" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="jogadorLogado" vertex="1">
+          <mxGeometry height="15" width="95" x="602" y="323" as="geometry" />
+        </mxCell>
+        <mxCell id="m36" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="420" as="sourcePoint" />
+            <mxPoint x="1201" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t37" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="registrar(SEGURANCA, usuario, &quot;ACESSO_NEGADO_PAINEL&quot;, descricao)" vertex="1">
+          <mxGeometry height="15" width="406" x="619" y="403" as="geometry" />
+        </mxCell>
+        <mxCell id="m38" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="460" as="sourcePoint" />
+            <mxPoint x="219" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t39" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="PermissaoNegadaException (HTTP 403)" vertex="1">
+          <mxGeometry height="15" width="230" x="216" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="m40" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="500" as="sourcePoint" />
+            <mxPoint x="75" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t41" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="exibirErro(mensagem)" vertex="1">
+          <mxGeometry height="15" width="138" x="78" y="483" as="geometry" />
+        </mxCell>
+        <mxCell id="m42" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="600" as="sourcePoint" />
+            <mxPoint x="1023.5" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t43" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="buscarEstatisticasIndividuais(jogador.id)" vertex="1">
+          <mxGeometry height="15" width="266" x="600" y="583" as="geometry" />
+        </mxCell>
+        <mxCell id="m44" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1023.5" y="640" as="sourcePoint" />
+            <mxPoint x="442" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t45" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="individuais (somente ENCERRADOS)" vertex="1">
+          <mxGeometry height="15" width="211" x="627" y="623" as="geometry" />
+        </mxCell>
+        <mxCell id="m46" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="680" as="sourcePoint" />
+            <mxPoint x="1023.5" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t47" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="buscarEstatisticasDaEquipe(jogador.instituicao.id)" vertex="1">
+          <mxGeometry height="15" width="321" x="572" y="663" as="geometry" />
+        </mxCell>
+        <mxCell id="m48" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1023.5" y="720" as="sourcePoint" />
+            <mxPoint x="442" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t49" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="equipe (somente ENCERRADOS)" vertex="1">
+          <mxGeometry height="15" width="181" x="642" y="703" as="geometry" />
+        </mxCell>
+        <mxCell id="m50" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="760" as="sourcePoint" />
+            <mxPoint x="1354" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t51" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="getPosicao().fundamentosPermitidos()" vertex="1">
+          <mxGeometry height="15" width="236" x="780" y="743" as="geometry" />
+        </mxCell>
+        <mxCell id="m52" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1354" y="800" as="sourcePoint" />
+            <mxPoint x="442" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t53" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="fundamentosPermitidos" vertex="1">
+          <mxGeometry height="15" width="144" x="826" y="783" as="geometry" />
+        </mxCell>
+        <mxCell id="m54" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="840" as="sourcePoint" />
+            <mxPoint x="1517.5" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t55" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="de(jogador, individuais, equipe)" vertex="1">
+          <mxGeometry height="15" width="211" x="874" y="823" as="geometry" />
+        </mxCell>
+        <mxCell id="m56" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1517.5" y="880" as="sourcePoint" />
+            <mxPoint x="442" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t57" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="PainelJogadorDTO (gráficos + percentuais)" vertex="1">
+          <mxGeometry height="15" width="266" x="847" y="863" as="geometry" />
+        </mxCell>
+        <mxCell id="m58" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="442" y="920" as="sourcePoint" />
+            <mxPoint x="219" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t59" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="PainelJogadorDTO" vertex="1">
+          <mxGeometry height="15" width="114" x="274" y="903" as="geometry" />
+        </mxCell>
+        <mxCell id="m60" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="960" as="sourcePoint" />
+            <mxPoint x="75" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t61" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="exibirPainel(): gráficos individuais + médias da equipe" vertex="1">
+          <mxGeometry height="15" width="352" x="-29" y="943" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

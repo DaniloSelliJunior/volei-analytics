@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="sd DSS – J.01 Painel de Estatísticas Individuais e Médias da Equipe" id="d1">
+    <mxGraphModel dx="1369" dy="755" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="900" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=435;height=30;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontStyle=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=13;" value="DSS – J.01 Painel de Estatísticas Individuais e Médias da Equipe" vertex="1">
+          <mxGeometry height="570" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="d_alt" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=46;height=20;align=left;verticalAlign=top;spacingLeft=6;spacingTop=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;fontStyle=1;" value="alt" vertex="1">
+          <mxGeometry height="160" width="720" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="g62" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[idJogadorAlvo ≠ idJogadorLogado] (RN-3)" vertex="1">
+          <mxGeometry height="15" width="260" x="80" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="s63" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=none;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="270" as="sourcePoint" />
+            <mxPoint x="740" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g64" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[idJogadorAlvo == idJogadorLogado] (PC-1, RN-1, RN-2)" vertex="1">
+          <mxGeometry height="15" width="341" x="30" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="d_opt" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=46;height=20;align=left;verticalAlign=top;spacingLeft=6;spacingTop=1;strokeColor=#000000;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;fontStyle=1;" value="opt" vertex="1">
+          <mxGeometry height="120" width="720" x="20" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="g65" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[exibição das fatias]" vertex="1">
+          <mxGeometry height="15" width="142" x="80" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=40;outlineConnect=0;size=40;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value="Jogador" vertex="1">
+          <mxGeometry height="500" width="30" x="65" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sist" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;verticalAlign=top;spacingTop=11;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;fontColor=#000000;" value=":Sistema" vertex="1">
+          <mxGeometry height="500" width="90" x="495" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="m66" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=block;endFill=1;endSize=7;startArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="140" as="sourcePoint" />
+            <mxPoint x="540" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t67" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="obterPainel(idJogadorAlvo)" vertex="1">
+          <mxGeometry height="15" width="175" x="223" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="m68" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="220" as="sourcePoint" />
+            <mxPoint x="80" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t69" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="página de erro amigável + registra ACESSO_NEGADO_PAINEL" vertex="1">
+          <mxGeometry height="15" width="352" x="134" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="m70" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="320" as="sourcePoint" />
+            <mxPoint x="80" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t71" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="exibe gráficos individuais (fundamentos da posição) e médias da equipe (encerrados)" vertex="1">
+          <mxGeometry height="15" width="522" x="49" y="303" as="geometry" />
+        </mxCell>
+        <mxCell id="m72" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#000000;endArrow=open;endSize=8;startArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="430" as="sourcePoint" />
+            <mxPoint x="80" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t73" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#000000;fontSize=11;spacing=0;spacingLeft=2;fontStyle=0;" value="exibe valor absoluto e percentual na legenda/tooltip da fatia" vertex="1">
+          <mxGeometry height="15" width="388" x="116" y="413" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
